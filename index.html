@@ -23,6 +23,10 @@ const CONFIG = {
      A–O ข้อมูลหลัก · P รหัสอุปกรณ์ · Q วันที่ตรวจสอบล่าสุด (แนะนำให้เพิ่มหัวคอลัมน์)
      คอลัมน์อื่นที่อาจเพิ่มภายหลัง (บัญชีผู้ดูแล รหัสผ่าน CMS, IP, ตารางเนื้อหา ฯลฯ) จะไม่ถูกดึงมาที่เบราว์เซอร์เลย */
   COLUMN_SETS : ['A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q','A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P','A,B,C,D,E,F,G,H,I,J,K,L,M,N,O'],
+  /* ★ บันทึกผลการตรวจประจำวัน (ชีตแยก) — ดึงเฉพาะคอลัมน์ที่เกี่ยวกับจอประชาสัมพันธ์:
+     A วันที่ · I จอประชาสัมพันธ์ (0=ปกติ 1=พบปัญหา) · J ระบบกระแสไฟฟ้า · L หมายเหตุ · P แก้ไขเสร็จก่อน 8:30น. · U ระยะเวลาดำเนินการ (นาที) · W เวลาตรวจพบ
+     ผลตรวจระบบอื่น (CCTV, WiFi, LAN ฯลฯ) ไม่ถูกดึงมาที่เบราว์เซอร์ · หมายเหตุเก็บไว้เฉพาะวันที่จอพบปัญหา */
+  LOG : { SHEET_ID:'1N2A8-U3ynhY1tBnuJAAGGdTwSclEePQX_f84suEw5_k', GID:'0', COLUMNS:'A,I,J,L,P,U,W', FIX_BY:'08:30' },
   REFRESH_MIN: 5,
   HOME_URL   : 'https://eng.msu.ac.th/dwms/',
   FORM_URL   : '',                               // ลิงก์แบบฟอร์มขอรับบริการโสตทัศนูปกรณ์ / ส่งข่าวประชาสัมพันธ์ (ถ้ามี จะแสดงปุ่ม)
@@ -44,6 +48,8 @@ const CONFIG = {
   },
   CONTACT : { name:'นายปัญญา จีระฉัตร', position:'นักวิชาการโสตทัศนศึกษา', tel:'087-235-9848', email:'panya.j@msu.ac.th' }
 };
+/* ข้อมูลสำรองบันทึกผลประจำวัน 5 ม.ค. – 15 ธ.ค. 2569 (days = วันที่ตรวจ MMDD · inc = วันที่จอพบปัญหา [ไฟฟ้า, เสร็จก่อน8:30, นาที, เวลาตรวจพบ, หมายเหตุ]) */
+const LOG_SNAPSHOT={"y":2026,"asOf":"2026-12-15","days":"0105,0106,0107,0108,0109,0112,0113,0114,0115,0116,0119,0120,0121,0122,0123,0126,0127,0128,0129,0130,0202,0203,0209,0210,0211,0212,0213,0216,0217,0218,0219,0220,0223,0224,0225,0226,0227,0302,0304,0305,0306,0309,0310,0311,0312,0313,0316,0317,0318,0319,0320,0323,0324,0325,0326,0327,0330,0331,0401,0402,0403,0407,0408,0409,0410,0416,0417,0423,0424,0425,0427,0428,0429,0430,0501,0505,0506,0507,0508,0511,0512,0514,0515,0518,0519,0520,0521,0522,0525,0526,0527,0528,0529,0602,0604,0605,0608,0609,0610,0611,0612,0615,0616,0617,0618,0619,0620,0622,0623,0624,0625,0626,0629,0630,0701,0702,0703,0706,0707,0708,0709,0713,0714,0715,0716,0717,0720,0721,0722,0723,0724,0727,0731,0803,0804,0805,0806,0807,0810,0811,0813,0814,0815,0817,0818,0819,0820,0821,0824,0825,0826,0831,0901,0902,0903,0904,0907,0908,0909,0910,0911,0914,0915,0916,0917,0918,0921,0922,0923,0924,0925,0928,0929,0930,1001,1002,1005,1006,1007,1008,1009,1012,1014,1015,1016,1019,1020,1021,1022,1026,1027,1028,1029,1030,1102,1103,1104,1105,1106,1109,1110,1111,1112,1113,1116,1117,1118,1119,1120,1121,1123,1124,1125,1126,1127,1130,1201,1202,1203,1204,1208,1209,1211,1214,1215","inc":{"0127":[1,1,60,"7:30","กระแสไฟฟ้าดับเวลา 07:30น."],"0202":[0,0,45,"8:07","ถูกถอดปลั๊กไฟฟ้าจอประชาสัมพันธ์"],"0219":[1,1,60,"7:10","กระแสไฟฟ้าดับเวลา 04:00น."],"0224":[1,1,60,"7:46","กระแสไฟฟ้าดับ"],"0407":[1,1,90,"7:52","มีการตัดกระแสไฟฟมาเมนหลักนานเกิน 30นาที"],"0408":[1,1,90,"7:35","มีการตัดกระแสไฟฟมาเมนหลักนานเกิน 30นาที"],"0429":[1,1,60,"7:47","ไฟฟ้ามีการดับชั่วคราว"],"0430":[1,1,60,"7:59","ฝนตกหนักระบบจ่ายกระแสไฟฟ้าตัดการทำงาน"],"0511":[0,0,50,"7:51","จอมุมทางเดินไฟล์หมดอายุรอผู้ดูแลแก้ไข"],"0514":[1,1,70,"7:45","เบรกเกอร์เมนไฟฟ้าตัดการทำงาน"],"0520":[1,1,60,"8:05","เบรกเกอร์เมนไฟฟ้าตัดการทำงาน"],"0521":[1,1,50,"7:49","เบรกเกอร์เมนไฟฟ้าตัดการทำงาน"],"0604":[1,1,60,"7:38","วันที่ 3 มิ.ย. 2569 มีการตัดกระแสไฟฟ้าเมนหลักเพื่อบำรุงรักษาซ่อมแซมของมหาวิทยาลัยมหาสารคาม"],"0608":[0,1,60,"7:24","เมื่อวันที่ 7 มิ.ย. 2569 มีงูโดนไฟฟ้าแรงสูงช็อตทำให้ฟิวส์กระแสไฟฟ้าเมนหลักไม่สามารถทำงานได้ตามปกติ"],"0615":[0,1,60,"8:01","เบรกเกอร์ควบคุมกระแสไฟฟ้าตัดการทำงาน"],"0720":[1,1,50,"7:33","เบรกเกอร์ตัดการทำงาน"],"0916":[0,1,10,"7:49","เบรกเกอร์ควบคุมกระแสไฟฟ้าควบคุมห้อง EN1-112 ตัดการทำงานส่งผลให้ระบบเครื่องสแกนลงเวลามาปฏิบัติใช้งานไม่ได้ ดำเนินการแก้ไขกลับมาให้บริกได้ปกติเมื่อเวลา 08:02น."],"0921":[1,1,30,"7:52","ช่วงวันหยุดเสาร์และอาทิตย์มีกระแสไฟฟ้าดับเป็นเวลานานพร้อมทั้งส่งผลให้เบรกเกอร์ควบคุมระบบกระสไฟฟ้าตัดการทำงานจึงส่งผลให้ทั้ง 4ระบบ ไม่สามารถให้บริการได้ตามปกติ ตอนนี้ดำเนินการแก้ไขเสร็จเรียบร้อยกลับมาให้บริการได้ตามปกติ"],"1014":[0,1,10,"7:47","ตรวจสอบพบว่ามีถูกสับเบรกเกอร์ลงเลยส่งผลให้ไม่แสดงผลได้ตามปกติในวันหยุดที่ 13 ตุลาคม 2569"],"1026":[0,1,30,"8:01","ตรวจพบปัญหาเวลา 08.01น. เริ่มดำเนินการตรวจเช็คแก้ไข กลับมาให้บริการได้ตามปกติ"],"1104":[0,1,30,"7:45","ตรวจพบปัญหาเวลา 07.45น. เริ่มดำเนินการตรวจเช็คแก้ไข กลับมาให้บริการได้ตามปกติ"]}};
 /* ข้อมูลสำรอง (ใช้เมื่อเชื่อมต่อ Google Sheets ไม่ได้และยังไม่มีข้อมูลที่บันทึกไว้) — ข้อมูล ณ 15 ธ.ค. 2569 */
 const SNAPSHOT = {
   H:['วันที่','อาคาร','ตำแหน่งจุดที่ติดตั้ง','รวมจุดให้บริการ','คณะวิศวกรรมศาสตร์','EN1','EN2','EN3','EN4','EN5','EN6','EN7','EN8','สถานะ','รายละเอียด','รหัสอุปกรณ์'],
@@ -51,7 +57,7 @@ const SNAPSHOT = {
      ['Date(2026,4,18)','EN1','มุมขวามือห้อง EN1-112',1,1,1,0,0,0,0,0,0,0,'ปกติ','จอ Digital Signage','EN1-PR-02'],
      ['Date(2026,4,18)','EN1','แขวนบนชั้นลอยหน้าอาคาร EN1',1,1,1,0,0,0,0,0,0,0,'ปกติ','Smart TV','EN1-PR-03']]
 };
-function fetchSheet(cols){
+function fetchSheet(cols,id=CONFIG.SHEET_ID,gid=CONFIG.GID){
   return new Promise((ok,fail)=>{
     const cb='__gv'+Date.now()+Math.floor(Math.random()*1e4), s=document.createElement('script');
     const t=setTimeout(()=>{done();fail(new Error('หมดเวลาการเชื่อมต่อ'))},20000);
@@ -60,13 +66,16 @@ function fetchSheet(cols){
       const e=new Error((r&&r.errors&&r.errors[0]&&(r.errors[0].detailed_message||r.errors[0].message))||'อ่านข้อมูลไม่สำเร็จ');e.gviz=true;fail(e);};
     s.onerror=()=>{done();fail(new Error('เชื่อมต่อเครือข่ายไม่สำเร็จ'))};
     const tq=encodeURIComponent('select '+cols);
-    s.src=`https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?gid=${CONFIG.GID}&headers=1&tq=${tq}&tqx=responseHandler:${cb}&_=${Date.now()}`;
+    s.src=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?gid=${gid}&headers=1&tq=${tq}&tqx=responseHandler:${cb}&_=${Date.now()}`;
     document.head.appendChild(s);
   });
 }
 /* ลองชุดคอลัมน์ตามลำดับ — ถอยเฉพาะเมื่อ Google ตอบว่าคิวรีผิด (คอลัมน์ไม่มี) ไม่ถอยเมื่อเครือข่ายล้มเหลว */
 function getSheet(i=0){return fetchSheet(CONFIG.COLUMN_SETS[i]).catch(e=>e.gviz&&i+1<CONFIG.COLUMN_SETS.length?getSheet(i+1):Promise.reject(e));}
+const getLog=()=>fetchSheet(CONFIG.LOG.COLUMNS,CONFIG.LOG.SHEET_ID,CONFIG.LOG.GID);
+/* เริ่มดึงทั้ง 2 ชีตพร้อมกันตั้งแต่ต้นหน้า (ขนานกัน) */
 window.__prefetch=getSheet();window.__prefetch.catch(()=>{});
+window.__prefLog=getLog();window.__prefLog.catch(()=>{});
 </script>
 <style>
 :root{
@@ -177,6 +186,40 @@ main.wrap{flex:1}
 .sb small{display:block;color:var(--muted);font-size:12px;line-height:1.4;font-family:'Sarabun','Prompt'}
 .sb .rt{margin-left:auto;text-align:right;flex-shrink:0}
 
+/* Daily log (บันทึกผลประจำวัน) */
+.lkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.lk{border:1px solid var(--line);border-radius:14px;padding:11px 14px 10px 16px;background:#fff;position:relative;overflow:hidden}
+.lk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kc)}
+.lk .t{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}.lk .t i{color:var(--kc)}
+.lk b{font-size:26px;font-weight:700;display:block;line-height:1.25;font-variant-numeric:tabular-nums}.lk b small{font-size:13px;color:var(--muted);font-weight:400;margin-left:4px}
+.lk span{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.lgrid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+@media (max-width:1200px){.lgrid{grid-template-columns:1fr 1fr}.lgrid>:first-child{grid-column:1/-1}.lgrid2{grid-template-columns:1fr}}
+@media (max-width:760px){.lgrid{grid-template-columns:1fr}}
+.lgrid>*,.lgrid2>*{min-width:0}
+.sub3{font-size:13px;font-weight:600;margin-bottom:6px;display:flex;gap:6px;align-items:center}.sub3 small{font-weight:400;color:var(--muted);font-size:11.5px}
+.hwrap{overflow-x:auto}
+.heat{min-width:620px;padding-left:2px}
+.hrow{display:grid;grid-template-columns:64px repeat(31,1fr) 66px;gap:3px;align-items:center;margin-bottom:3px}
+.hrow i{aspect-ratio:1;border-radius:3px;display:block;background:#f4f6fa}
+.hrow i.ok{background:#3ccf8e}.hrow i.bad{background:#f04438}.hrow i.nc{background:#fff;box-shadow:inset 0 0 0 1px #d5dbe8}.hrow i.we{background:#eef1f6}.hrow i.fut,.hrow i.x{background:transparent}
+.hrow i.ok,.hrow i.bad{cursor:pointer}.hrow i.ok:hover,.hrow i.bad:hover{outline:2px solid #18203d;outline-offset:1px}
+.hrow.hh i{background:none;aspect-ratio:auto;font-style:normal;font-size:9.5px;color:var(--muted);text-align:center}
+.hrow span{font-size:12px;color:#3a4366;white-space:nowrap}.hrow em{font-style:normal;font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.hleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}.hleg span{display:inline-flex;gap:5px;align-items:center}.hleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.incl{display:flex;flex-direction:column;gap:8px;max-height:440px;overflow:auto;padding-right:2px}
+.inc{display:flex;gap:12px;border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:12px;padding:9px 12px;cursor:pointer;background:#fff;transition:.15s}
+.inc:hover{background:#f7f9ff}
+.inc .id{width:46px;text-align:center;flex-shrink:0}.inc .id b{font-size:22px;display:block;line-height:1.1}.inc .id small{font-size:11px;color:var(--muted)}
+.inc .cz{font-size:12px;font-weight:600;color:var(--cc);margin-right:6px;display:inline-flex;gap:4px;align-items:center}
+.inc p{font-size:13px;font-family:'Sarabun','Prompt';margin:3px 0;color:#3a4366;line-height:1.5}
+.inc small{font-size:11.5px;color:var(--muted)}
+.lwarn{display:none;margin-bottom:12px;padding:10px 14px;border-radius:12px;background:#fff7e6;border:1px solid #ffdf9e;color:#8a5a00;font-size:12.5px;line-height:1.6}.lwarn.show{display:block}
+.dstrip{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin:8px 0 4px}
+.dstrip i{height:38px;border-radius:4px;cursor:pointer;background:#3ccf8e}.dstrip i.bad{background:#f04438}.dstrip i:hover{outline:2px solid #18203d;outline-offset:1px}
+.dlbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.dtoday{margin-top:10px;padding:9px 12px;border-radius:12px;font-size:13px;display:flex;gap:8px;align-items:center;line-height:1.45}
 /* Map */
 .mapwrap{position:relative;height:clamp(600px,49vw,820px);border-radius:14px;overflow:hidden;
   background:radial-gradient(circle at 20% 20%,#fff6ec,transparent 45%),radial-gradient(circle at 85% 80%,#f0f3ff,transparent 45%),linear-gradient(#fbfcff,#f4f7fc);border:1px solid var(--line)}
@@ -449,6 +492,7 @@ footer b{color:var(--ink);font-weight:500} footer a{color:var(--blue);text-decor
     <span class="chip"><span class="dot" id="dot"></span><b id="live">กำลังเชื่อมต่อ</b></span>
     <span class="chip"><i class="bi bi-clock-history"></i>อัปเดตล่าสุด <b id="upd">-</b></span>
     <span class="chip"><i class="bi bi-arrow-repeat"></i>รีเฟรชอัตโนมัติใน <b id="cnt">-</b></span>
+    <span class="chip" id="logChip" style="cursor:pointer"><i class="bi bi-journal-check"></i>บันทึกผลประจำวัน <b id="logChipT">-</b></span>
     <span class="chip lvl" id="lvlChip"><i class="bi bi-shield-lock-fill"></i>แสดงเฉพาะ <b>ข้อมูลระดับ 1</b> จุดติดตั้งและรายการอุปกรณ์</span>
     <span class="chip flt" id="fltChip" style="display:none"><i class="bi bi-funnel-fill"></i><b id="fltTxt" style="color:inherit"></b> <i class="bi bi-x-circle-fill"></i></span>
   </div>
@@ -474,9 +518,25 @@ footer b{color:var(--ink);font-weight:500} footer a{color:var(--blue);text-decor
     <div class="daily">
       <div id="rdy"></div>
       <div class="rwrap"><table class="rtab"><thead><tr><th>อาคาร</th><th>อุปกรณ์</th><th>ปกติ</th><th>ชำรุด/รอซ่อม</th><th style="width:38%">ความพร้อม</th></tr></thead><tbody id="rtab"></tbody></table></div>
-      <div><div style="font-size:13px;font-weight:600;margin-bottom:4px"><i class="bi bi-graph-up" style="color:var(--teal)"></i> แนวโน้มความพร้อมรายวัน <span style="font-weight:400;color:var(--muted);font-size:11.5px">(บันทึกอัตโนมัติทุกครั้งที่เปิดแดชบอร์ด)</span></div><div class="cb" style="height:210px"><canvas id="cDaily"></canvas></div></div>
+      <div id="dlog"></div>
     </div>
     <div class="sboard" id="sboard"></div>
+  </section>
+
+  <section class="panel" style="margin-bottom:14px" id="logSec">
+    <div class="ph"><span class="ib" style="background:linear-gradient(135deg,#00a3b8,#2f6bff)"><i class="bi bi-journal-check"></i></span><h3>แนวโน้มจากบันทึกผลการตรวจประจำวัน</h3><small id="logMeta"></small>
+      <div class="seg" id="logSeg"><button data-r="30">30 วัน</button><button data-r="90">90 วัน</button><button data-r="all" class="on">ทั้งหมด</button></div></div>
+    <div class="lwarn" id="logWarn"></div>
+    <div class="lkpis" id="lkpis"></div>
+    <div class="lgrid">
+      <div><div class="sub3"><i class="bi bi-bar-chart-line-fill" style="color:var(--blue)"></i>แนวโน้มรายเดือน <small>คลิกแท่งเพื่อดูเหตุขัดข้องของเดือน</small></div><div class="cb" style="height:260px"><canvas id="cLogM"></canvas></div></div>
+      <div><div class="sub3"><i class="bi bi-pie-chart-fill" style="color:var(--orange)"></i>สาเหตุที่จอขัดข้อง <small id="czNote"></small></div><div class="cb" style="height:260px"><canvas id="cLogC"></canvas></div></div>
+      <div><div class="sub3"><i class="bi bi-calendar-week-fill" style="color:var(--violet)"></i>อัตราพบปัญหาแยกตามวัน</div><div class="cb" style="height:260px"><canvas id="cLogW"></canvas></div></div>
+    </div>
+    <div class="lgrid2">
+      <div><div class="sub3"><i class="bi bi-grid-3x3-gap-fill" style="color:var(--green)"></i>ปฏิทินผลการตรวจรายวัน <small>คลิกช่องเพื่อดูรายละเอียด</small></div><div class="hwrap" id="heat"></div></div>
+      <div><div class="sub3"><i class="bi bi-list-ul" style="color:var(--red)"></i>บันทึกเหตุขัดข้องของจอ <small id="incNote"></small></div><div class="incl" id="incList"></div></div>
+    </div>
   </section>
 
   <section class="panel" style="margin-bottom:14px">
@@ -529,11 +589,13 @@ footer b{color:var(--ink);font-weight:500} footer a{color:var(--blue);text-decor
         <li><i class="bi bi-check-circle-fill"></i>จุดติดตั้ง: อาคาร ตำแหน่ง/ห้อง ชั้น และวันที่ติดตั้ง</li>
         <li><i class="bi bi-check-circle-fill"></i>รายการอุปกรณ์: ประเภท (Digital Signage / Smart TV / ป้ายไฟวิ่ง) รหัสอุปกรณ์ และหน่วยงานที่รับผิดชอบ</li>
         <li><i class="bi bi-check-circle-fill"></i>สถานะความพร้อม (ปกติ / ชำรุด / รอซ่อม) และวันที่ตรวจสอบล่าสุด</li>
+        <li><i class="bi bi-check-circle-fill"></i>ผลตรวจประจำวันของระบบจอประชาสัมพันธ์ (พบ/ไม่พบปัญหา สาเหตุ เวลาตรวจพบ เวลาดำเนินการ)</li>
         <li><i class="bi bi-check-circle-fill"></i>สรุปจำนวนเชิงสถิติ เพื่อการบริหารและวางแผน</li></ul></div>
       <div class="pbox hid"><h4><i class="bi bi-eye-slash-fill" style="color:#d12c20"></i>ข้อมูลที่ไม่เปิดเผย — ไม่ดึงและไม่แสดงผล</h4><ul>
         <li><i class="bi bi-x-circle-fill"></i>บัญชีผู้ดูแลระบบ รหัสผ่านระบบจัดการเนื้อหา (CMS) และสิทธิ์การเข้าถึง</li>
         <li><i class="bi bi-x-circle-fill"></i>IP Address การตั้งค่าเครือข่าย และช่องทางควบคุมจอระยะไกล</li>
         <li><i class="bi bi-x-circle-fill"></i>ไฟล์ต้นฉบับเนื้อหา ตารางออกอากาศภายใน และแผนการดูแลระบบ</li>
+        <li><i class="bi bi-x-circle-fill"></i>ผลตรวจระบบอื่นในบันทึกประจำวัน (ห้องเรียน LAN WiFi CCTV สแกนลงเวลา โทรศัพท์ ไม้กั้น) — ไม่ถูกดึงมา</li>
         <li><i class="bi bi-x-circle-fill"></i>คอลัมน์อื่นใดนอกเหนือจากที่กำหนดในระบบ</li></ul></div>
     </div>
   </section>
@@ -709,7 +771,7 @@ const staticSvg=k=>devSvg(k).replace(/<animate(Transform)?\b[^>]*\/>/g,'');
 const icoDev=(k,s=18)=>`<span class="ico" style="width:${s*.85}px;height:${s}px">${staticSvg(k)}</span>`;
 
 /* STATE */
-const S={recs:[],blds:[],dates:[],f:{bld:'',type:'',stat:''},q:'',sort:{k:'',dir:1},view:'table',list:[],charts:{},bmap:{},cols:[]};
+const S={logR:'all',recs:[],blds:[],dates:[],f:{bld:'',type:'',stat:''},q:'',sort:{k:'',dir:1},view:'table',list:[],charts:{},bmap:{},cols:[]};
 
 /* LOAD / PARSE */
 function cellDate(c){
@@ -773,22 +835,21 @@ function hideLoader(){const l=$('#loader');if(!l||l.classList.contains('hide'))r
 async function load(){
   if(loading)return;loading=true;countdown=CONFIG.REFRESH_MIN*60;
   $('#btnRefresh').classList.add('spin');
+  const logP=loadLog();                             // บันทึกผลประจำวัน: ดึงขนานกับชีตหลัก (ส่วนแรกอ่านแคชทันที)
   let early=null;
   if(first&&!S.recs.length){
     /* 1) แสดงข้อมูลจากแคชทันที (ถ้ามี) แล้วค่อยอัปเดตเมื่อข้อมูลจริงมาถึง */
     const c=LS.get(CACHE_KEY,null);
     try{if(c&&c.p){const P=unpack(c.p);if(P.recs.length){S.dataKey=S.cacheKey=c.p;apply(P);$('#upd').textContent=new Date(c.t).toLocaleString('th-TH',{hour12:false});setLive('warn','กำลังอัปเดตข้อมูลล่าสุด…');hideLoader();}}}catch(e){console.warn('cache',e);}
     /* 2) ไม่มีแคชและเครือข่ายช้า → แสดงข้อมูลสำรองหลัง 4 วินาที ไม่ปล่อยให้ผู้ใช้รอหน้าโหลดจนหมดเวลา */
-    if(!S.recs.length)early=setTimeout(()=>{if(!S.recs.length){const P=parse(snapshotResp());S.dataKey=pack(P);apply(P);$('#upd').textContent='ข้อมูลสำรอง 15 ธ.ค. 2569';setLive('warn','กำลังรอข้อมูลจาก Google Sheets…');hideLoader();}},4000);
+    if(!S.recs.length)early=setTimeout(()=>{if(!S.recs.length){if(!S.log){S.log=logFromSnapshot();S.logKey=logToStore(S.log);S.logSnap=true;}const P=parse(snapshotResp());S.dataKey=pack(P);apply(P);$('#upd').textContent='ข้อมูลสำรอง 15 ธ.ค. 2569';setLive('warn','กำลังรอข้อมูลจาก Google Sheets…');hideLoader();}},4000);
   }
   try{
     const resp=await (window.__prefetch||getSheet());window.__prefetch=null;
     const P=parse(resp);if(!P.recs.length)throw new Error('ไม่พบข้อมูลในชีต');
     const key=pack(P);live=true;
-    const histChanged=saveDaily(P.recs);           // บันทึกความพร้อมของวันนี้จากข้อมูลจริงเท่านั้น (ไม่บันทึกจากแคช/ข้อมูลสำรอง)
     if(key!==S.cacheKey){S.cacheKey=key;LS.set(CACHE_KEY,{t:Date.now(),p:key});}   // แคชแยกจากสิ่งที่แสดงบนจอ: บันทึกทุกครั้งที่ข้อมูลจริงต่างจากแคช
-    if(key!==S.dataKey){S.dataKey=key;apply(P);}
-    else if(histChanged)renderDaily();             // ข้อมูลไม่เปลี่ยน → ไม่ต้องวาดใหม่ทั้งหน้า
+    if(key!==S.dataKey){S.dataKey=key;apply(P);S.applied=true;}
     setLive('ok','เชื่อมต่อ Google Sheets แบบเรียลไทม์');$('#banner').className='banner';
     $('#upd').textContent=new Date().toLocaleTimeString('th-TH',{hour12:false})+' น.';
   }catch(e){
@@ -798,6 +859,10 @@ async function load(){
     showBanner('ไม่สามารถดึงข้อมูลล่าสุดจาก Google Sheets ได้ ('+esc(e.message)+') — กำลังแสดงข้อมูลชุดล่าสุด ระบบจะลองใหม่อัตโนมัติ · ตรวจสอบว่าชีตแชร์แบบ “ทุกคนที่มีลิงก์ → ผู้มีสิทธิ์อ่าน”',false);
   }
   clearTimeout(early);
+  /* บันทึกผลประจำวันเปลี่ยน → วาดใหม่ทั้งหน้า (ส่วนที่เชื่อมกัน: ความพร้อมวันนี้ บทสรุปผู้บริหาร รายงาน) — ถ้าเพิ่งวาดจากชีตหลักแล้วและบันทึกมาก่อน ไม่ต้องวาดซ้ำ */
+  const logChanged=await logP;
+  if(logChanged&&S.recs.length)renderAll();
+  S.applied=false;
   countdown=CONFIG.REFRESH_MIN*60;loading=false;$('#btnRefresh').classList.remove('spin');
   if(first){first=false;hideLoader();if(S.recs.length)setTimeout(welcome,800);}
 }
@@ -858,7 +923,7 @@ $('#vC').onclick=()=>{S.view='card';$('#vC').classList.add('on');$('#vT').classL
 $('#fltChip').onclick=clearF;
 
 /* RENDER */
-function renderAll(){S.list=filtered();renderKPI();renderMap();renderDaily();renderExec();renderCharts();renderBuildings();renderTicker();renderAF();renderData();}
+function renderAll(){S.list=filtered();renderKPI();renderMap();renderDaily();renderLog();renderExec();renderCharts();renderBuildings();renderTicker();renderAF();renderData();}
 function render(){S.list=filtered();renderKPI();renderCharts();markSel();renderAF();renderData();}
 function markSel(){$$('.node,.bt').forEach(el=>el.classList.toggle('sel',!!S.f.bld&&el.dataset.b===S.f.bld));}
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -891,7 +956,7 @@ function chartInit(){
   Chart.defaults.plugins.legend.labels.usePointStyle=true;Chart.defaults.plugins.legend.labels.boxWidth=8;
   Chart.defaults.animation.duration=500;
   Object.assign(Chart.defaults.plugins.tooltip,{backgroundColor:'#18203d',padding:10,cornerRadius:10,titleFont:{weight:'600'}});
-  if(S.recs.length){renderCharts();renderDaily();renderExec();}
+  if(S.recs.length){renderCharts();renderLogCharts();renderExec();}
 }
 window.__chartReady=chartInit;
 /* ฟอนต์ไทยโหลดเสร็จ → วาดข้อความในกราฟใหม่ด้วยฟอนต์ที่ถูกต้อง */
@@ -1043,17 +1108,18 @@ let rzT,rzW=window.innerWidth;window.addEventListener('resize',()=>{clearTimeout
 /* =====================================================================
    DAILY READINESS — รายงานสถานะความพร้อมประจำวัน
    ===================================================================== */
+function logTodayTxt(){
+  if(!S.log||!S.log.days.length)return 'ยังไม่มีข้อมูลการตรวจประจำวัน';
+  const t=logToday();if(t)return t.sig?'ตรวจเช้าวันนี้: พบปัญหาจอ (บันทึกผลประจำวัน)':'ตรวจเช้าวันนี้: จอปกติ (บันทึกผลประจำวัน)';
+  return `${logDue()?'ยังไม่บันทึกผลตรวจเช้าวันนี้':'ยังไม่ถึงรอบบันทึกวันนี้'} · ล่าสุด ${thDate(lastLog().d,{day:'numeric',month:'short'})}`;
+}
 function readiness(R=S.recs){
   const total=sum(R,'n'),ok=sum(R.filter(r=>r.stc==='ok'),'n'),bad=sum(R.filter(isBad),'n'),na=total-ok-bad;
   const p=r1(pct(ok,total)),chkT=hasChk()?sum(R.filter(r=>r.chk&&chkAge(r)<=0),'n'):null;
   const lv=p>=CONFIG.READY_TARGET?{c:'#0fa968',t:'พร้อมให้บริการเต็มรูปแบบ',s:'ok'}:p>=80?{c:'#e08a00',t:'พร้อมให้บริการบางส่วน',s:'warn'}:{c:'#e5383b',t:'ต้องเร่งแก้ไข',s:'bad'};
   return {total,ok,bad,na,p,chkT,lv};
 }
-function saveDaily(recs){
-  const x=readiness(recs),H=LS.get('dsig_daily',{}),k=dKey(new Date()),v={t:x.total,ok:x.ok,bad:x.bad},o=H[k];
-  if(o&&o.t===v.t&&o.ok===v.ok&&o.bad===v.bad)return false;   // ค่าเดิม ไม่ต้องเขียนซ้ำ
-  H[k]=v;const ks=Object.keys(H).sort();ks.slice(0,Math.max(0,ks.length-60)).forEach(d=>delete H[d]);LS.set('dsig_daily',H);return true;
-}
+try{localStorage.removeItem('dsig_daily')}catch(e){}   // ล้างประวัติแบบเก่า (เก็บในเบราว์เซอร์) — ใช้บันทึกผลประจำวันจริงแทน
 function renderDaily(){
   if(!S.recs.length)return;
   const x=readiness(),C=2*Math.PI*52,pp=x.p;
@@ -1062,22 +1128,41 @@ function renderDaily(){
     <div style="position:relative;z-index:1"><h4>สถานะระบบวันนี้</h4><div class="big">${x.lv.t}</div>
     <small><i class="bi bi-check-circle-fill"></i> พร้อมใช้งาน ${fmt(x.ok)} จาก ${fmt(x.total)} เครื่อง</small>
     <small><i class="bi bi-exclamation-octagon-fill"></i> ชำรุด/รอซ่อม ${fmt(x.bad)} เครื่อง${x.na?` · ไม่ระบุ ${fmt(x.na)}`:''}</small>
-    <small><i class="bi bi-clipboard2-check-fill"></i> ${x.chkT==null?'ยังไม่มีคอลัมน์ “วันที่ตรวจสอบล่าสุด”':`ตรวจแล้ววันนี้ ${fmt(x.chkT)} จาก ${fmt(x.total)} เครื่อง`}</small>
+    <small><i class="bi bi-clipboard2-check-fill"></i> ${x.chkT!=null?`ตรวจแล้ววันนี้ ${fmt(x.chkT)} จาก ${fmt(x.total)} เครื่อง`:logTodayTxt()}</small>
     <span class="tg">เป้าหมาย ≥ ${CONFIG.READY_TARGET}% ${x.p>=CONFIG.READY_TARGET?'· ผ่าน ✓':'· ยังไม่ผ่าน'}</span></div></div>`;
   const act=S.blds.filter(b=>S.recs.some(r=>r.b===b&&r.n>0));
   $('#rtab').innerHTML=act.map(b=>{const R=recsOf(b),n=sum(R,'n'),ok=sum(R.filter(r=>r.stc==='ok'),'n'),bad=sum(R.filter(isBad),'n'),p=r1(pct(ok,n)),c=p>=CONFIG.READY_TARGET?'#12b76a':p>=80?'#f5a524':'#f04438';
     return `<tr data-b="${esc(b)}"><td>${bchip(b)}</td><td><b>${fmt(n)}</b></td><td style="color:#0b8f52">${fmt(ok)}</td><td style="color:${bad?'#d12c20':'#98a2b3'}">${fmt(bad)}</td><td><div class="rbar"><i><span style="width:${p}%;background:${c}"></span></i><b style="color:${c}">${fp(p)}</b></div></td></tr>`;}).join('')
     +((rest=>rest.length?`<tr><td colspan="5" style="color:var(--muted);font-size:12px;padding-top:10px"><i class="bi bi-info-circle"></i> ${act.length?'อาคารอื่น':'อาคาร'} (${esc(rest.join(', '))}) ยังไม่มีอุปกรณ์ในระบบ</td></tr>`:'')(S.blds.filter(b=>!act.includes(b))));
   $$('#rtab tr[data-b]').forEach(el=>el.onclick=()=>bldPopup(el.dataset.b));
-  const H=LS.get('dsig_daily',{}),ks=Object.keys(H).sort().slice(-14);
-  if(!ks.length)ks.push(dKey(new Date())),H[ks[0]]={t:x.total,ok:x.ok};
-  mk('cDaily',{type:'line',data:{labels:ks.map(k=>thDate(new Date(k+'T00:00'),{day:'numeric',month:'short'})),datasets:[
-    {label:'ความพร้อม (%)',data:ks.map(k=>r1(pct(H[k].ok,H[k].t))),borderColor:'#12b76a',backgroundColor:'rgba(18,183,106,.12)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#fff',pointBorderWidth:3},
-    {label:'เป้าหมาย',data:ks.map(()=>CONFIG.READY_TARGET),borderColor:'#f04438',borderDash:[5,5],pointRadius:0,borderWidth:1.5,fill:false}]},
-    options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{grid:{display:false}},y:{...grid,min:0,max:100,ticks:{callback:v=>v+'%'}}}}});
+  /* ผลตรวจเช้า 30 วันตรวจล่าสุด จากบันทึกผลประจำวัน */
+  if(S.log&&S.log.days.length){
+    const L=S.log.days.slice(-30),okn=L.filter(d=>!d.sig).length,t=logToday(),la=lastLog(),p=r1(pct(okn,L.length)),pc=p>=CONFIG.READY_TARGET?'#0b8f52':p>=80?'#b26e00':'#d12c20';
+    const tb=t?(t.sig?['#feecea','#a3231a','bi-exclamation-octagon-fill',`ผลตรวจเช้าวันนี้: <b>พบปัญหาจอ</b> — ${esc(CAUSES[t.cause].t)}${t.det!=null?` (ตรวจพบ ${hm(t.det)} น.)`:''}`]:['#e7f8ef','#0b8f52','bi-check-circle-fill','ผลตรวจเช้าวันนี้: <b>จอปกติ</b>'])
+      :(logDue()?['#fff4dd','#8a5a00','bi-hourglass-split',`ยังไม่มีบันทึกผลตรวจเช้าวันนี้ · ล่าสุด ${thDate(la.d,{weekday:'short',day:'numeric',month:'short'})}`]:['#eef3ff','#2f4ea8','bi-info-circle-fill',`ยังไม่ถึงรอบบันทึกวันนี้ · ล่าสุด ${thDate(la.d,{weekday:'short',day:'numeric',month:'short'})} ${la.sig?'พบปัญหา':'จอปกติ'}`]);
+    $('#dlog').innerHTML=`<div class="sub3"><i class="bi bi-journal-check" style="color:var(--teal)"></i>ผลตรวจเช้า ${L.length} วันตรวจล่าสุด <small>จากบันทึกผลประจำวัน</small></div>
+      <div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:30px;color:${pc}">${fp(p)}</b><span style="color:var(--muted);font-size:13px">จอพร้อมใช้งาน ${okn} จาก ${L.length} วัน</span></div>
+      <div class="dstrip">${L.map(d=>`<i class="${d.sig?'bad':''}" data-k="${d.k}" title="${thDate(d.d,{weekday:'short',day:'numeric',month:'short',year:'numeric'})} — ${d.sig?'พบปัญหาจอ':'จอปกติ'}"></i>`).join('')}</div>
+      <div class="dlbl"><span>${thDate(L[0].d,{day:'numeric',month:'short'})}</span><a href="#logSec" style="color:var(--blue);text-decoration:none" id="dlogMore">ดูแนวโน้มทั้งหมด <i class="bi bi-arrow-down-short"></i></a><span>${thDate(la.d,{day:'numeric',month:'short'})}</span></div>
+      <div class="dtoday" style="background:${tb[0]};color:${tb[1]}"><i class="bi ${tb[2]}"></i><span>${tb[3]}</span></div>`;
+    bindInc($('#dlog'));
+  }else $('#dlog').innerHTML='<div class="empty" style="padding:30px 10px"><i class="bi bi-journal"></i>กำลังโหลดบันทึกผลประจำวัน…</div>';
   const ord={bad:0,warn:1,na:2,ok:3};
   $('#sboard').innerHTML=[...S.recs].sort((a,b)=>ord[a.stc]-ord[b.stc]||bldOrder(a.b,b.b)).map(r=>`<div class="sb" data-id="${r.id}" style="--sc:${STATS[r.stc].c}">${icoDev(r.kind,44)}<div style="min-width:0"><b>${r.devId?esc(r.devId)+' · ':''}${esc(r.type||tLbl(r.kind))}</b><small>${esc(r.b)} · ${esc(r.loc)}</small>${hasChk()?`<small>${esc(chkTxt(r))}</small>`:''}</div><div class="rt">${stPill(r)}</div></div>`).join('');
   $$('#sboard .sb').forEach(el=>el.onclick=()=>recPopup(+el.dataset.id));
+}
+function logReport(){
+  if(!S.log||!S.log.days.length)return '<h3>3. ผลการตรวจประจำวัน</h3><p>ยังไม่มีข้อมูลบันทึกผลประจำวัน</p>';
+  const D=S.log.days,t=logToday(),la=lastLog(),ym=dKey(new Date()).slice(0,7);
+  const row=(lb,L)=>{const st=logStats(L);return `<tr><td>${lb}</td><td>${st.n?`${thDate(st.first.d)} – ${thDate(st.last.d)}`:'-'}</td><td>${fmt(st.n)}</td><td>${fmt(st.ok)}</td><td>${fmt(st.inc.length)}</td><td>${st.n?fp(st.avail):'-'}</td><td>${st.fixKnown?`${st.fixed}/${st.fixKnown}`:'-'}</td></tr>`;};
+  const rec=D.filter(x=>x.sig).slice(-5).reverse();
+  return `<h3>3. ผลการตรวจประจำวัน (บันทึกผลการตรวจประจำวัน${S.logLive?'':' · ข้อมูลชุดล่าสุดที่บันทึกไว้'})</h3>
+    <p><b>ผลตรวจเช้าวันนี้:</b> ${t?(t.sig?`พบปัญหาจอ — ${esc(CAUSES[t.cause].t)}${t.note?' ('+esc(t.note)+')':''}`:'จอปกติ'):`ยังไม่มีบันทึก (ล่าสุด ${thDate(la.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})} — ${la.sig?'พบปัญหาจอ':'จอปกติ'})`}
+    · ไม่พบปัญหาต่อเนื่อง ${fmt(streaks(D).cur)} วันตรวจ</p>
+    <table><thead><tr><th>ช่วงเวลา</th><th>วันที่</th><th>วันที่ตรวจ</th><th>จอปกติ</th><th>พบปัญหา</th><th>อัตราพร้อมใช้งาน</th><th>เสร็จก่อน ${CONFIG.LOG.FIX_BY} น.</th></tr></thead><tbody>
+    ${row('เดือนนี้',D.filter(x=>x.k.slice(0,7)===ym))}${row('30 วันล่าสุด',logDays('30'))}${row('ทั้งหมดในบันทึก',D)}</tbody></table>
+    ${rec.length?`<p style="margin-top:8px"><b>เหตุขัดข้องล่าสุด</b></p><table><thead><tr><th>วันที่</th><th>สาเหตุ</th><th>หมายเหตุ</th><th>ตรวจพบ</th><th>ดำเนินการ</th></tr></thead><tbody>
+    ${rec.map(x=>`<tr><td style="white-space:nowrap">${thDate(x.d)}</td><td>${esc(CAUSES[x.cause].t)}</td><td>${esc(x.note)||'-'}</td><td>${x.det!=null?hm(x.det)+' น.':'-'}</td><td>${x.dur?x.dur+' นาที':'-'}</td></tr>`).join('')}</tbody></table>`:''}`;
 }
 function reportHtml(){
   const x=readiness(),now=new Date(),act=S.blds.filter(b=>S.recs.some(r=>r.b===b&&r.n>0)),bad=S.recs.filter(isBad);
@@ -1090,7 +1175,8 @@ function reportHtml(){
     ${act.map(b=>{const R=recsOf(b),n=sum(R,'n'),ok=sum(R.filter(r=>r.stc==='ok'),'n');return `<tr><td>${esc(bName(b))}</td><td>${fmt(n)}</td><td>${fmt(ok)}</td><td>${fmt(sum(R.filter(isBad),'n'))}</td><td>${fp(pct(ok,n))}</td></tr>`}).join('')}</tbody></table>
     <h3>2. รายการอุปกรณ์และสถานะ</h3><table><thead><tr><th>#</th>${S.cols.includes('devId')?'<th>รหัสอุปกรณ์</th>':''}<th>อาคาร</th><th>ตำแหน่งจุดที่ติดตั้ง</th><th>ประเภท</th><th>สถานะ</th>${hasChk()?'<th>ตรวจสอบล่าสุด</th>':''}</tr></thead><tbody>
     ${S.recs.map(r=>`<tr><td>${r.id+1}</td>${S.cols.includes('devId')?`<td>${esc(r.devId)||'-'}</td>`:''}<td>${esc(r.b)}</td><td>${esc(r.loc)}</td><td>${esc(r.type||tLbl(r.kind))}</td><td><b style="color:${STATS[r.stc].c}">${esc(r.status||'ไม่ระบุ')}</b></td>${hasChk()?`<td>${r.chk?thDate(r.chk):'-'}</td>`:''}</tr>`).join('')}</tbody></table>
-    <h3>3. ประเด็นที่ต้องดำเนินการ</h3>${bad.length?`<ol style="padding-left:20px">${bad.map(r=>`<li>${esc(bName(r.b))} — ${esc(r.loc)} (${esc(r.type||tLbl(r.kind))}) สถานะ: ${esc(r.status)} → แจ้งซ่อมและติดตามผล</li>`).join('')}</ol>`:'<p>ไม่มีอุปกรณ์ชำรุดหรือรอซ่อม อุปกรณ์ทุกเครื่องพร้อมให้บริการเผยแพร่ข่าวสาร</p>'}
+    ${logReport()}
+    <h3>4. ประเด็นที่ต้องดำเนินการ</h3>${bad.length?`<ol style="padding-left:20px">${bad.map(r=>`<li>${esc(bName(r.b))} — ${esc(r.loc)} (${esc(r.type||tLbl(r.kind))}) สถานะ: ${esc(r.status)} → แจ้งซ่อมและติดตามผล</li>`).join('')}</ol>`:'<p>ไม่มีอุปกรณ์ชำรุดหรือรอซ่อม อุปกรณ์ทุกเครื่องพร้อมให้บริการเผยแพร่ข่าวสาร</p>'}
     <div class="sig"><div><span></span>(${esc(CONFIG.CONTACT.name)})<br>${esc(CONFIG.CONTACT.position)} · ผู้ตรวจสอบ/รายงาน</div><div><span></span>(.................................................)<br>ผู้บริหาร · ผู้รับรายงาน</div></div>
     <p style="font-size:11.5px;color:#666;margin-top:18px">เอกสารนี้สร้างอัตโนมัติจาก Digital Signage Dashboard · แสดงเฉพาะข้อมูลระดับ 1 (จุดติดตั้งและรายการอุปกรณ์)</p></div>`;
 }
@@ -1099,12 +1185,181 @@ function dailyPopup(){
   modal({icon:'<i class="bi bi-file-earmark-text-fill"></i>',color:gradOf('#0fa968'),title:'รายงานสถานะความพร้อมประจำวัน',sub:'สำหรับเสนอผู้บริหารและหน่วยงานที่เกี่ยวข้อง',body:reportHtml(),
     foot:'<span class="muted">พิมพ์หรือบันทึกเป็น PDF ได้จากหน้าต่างพิมพ์ของเบราว์เซอร์</span><button class="btn b1" id="mCopy"><i class="bi bi-clipboard"></i>คัดลอกสรุป</button><button class="btn pri" id="mPrint"><i class="bi bi-printer-fill"></i>พิมพ์ / บันทึก PDF</button>'});
   $('#mPrint').onclick=printDaily;
-  $('#mCopy').onclick=()=>{const x=readiness();const t=`รายงานความพร้อมระบบจอประชาสัมพันธ์ คณะวิศวกรรมศาสตร์ มมส. ประจำวันที่ ${thDate(new Date(),{day:'numeric',month:'long',year:'numeric'})}\n- อุปกรณ์ทั้งหมด ${x.total} เครื่อง · พร้อมใช้งาน ${x.ok} · ชำรุด/รอซ่อม ${x.bad}\n- ความพร้อม ${fp(x.p)} (${x.lv.t})`;
+  $('#mCopy').onclick=()=>{const x=readiness();const t=`รายงานความพร้อมระบบจอประชาสัมพันธ์ คณะวิศวกรรมศาสตร์ มมส. ประจำวันที่ ${thDate(new Date(),{day:'numeric',month:'long',year:'numeric'})}\n- อุปกรณ์ทั้งหมด ${x.total} เครื่อง · พร้อมใช้งาน ${x.ok} · ชำรุด/รอซ่อม ${x.bad}\n- ความพร้อม ${fp(x.p)} (${x.lv.t})${S.log&&S.log.days.length?(()=>{const t=logToday(),L=logStats(logDays('30'));return `\n- ผลตรวจเช้าวันนี้: ${t?(t.sig?'พบปัญหาจอ':'จอปกติ'):'ยังไม่มีบันทึก'}\n- 30 วันล่าสุด จอพร้อมใช้งาน ${L.ok}/${L.n} วัน (${fp(L.avail)})`;})():''}`;
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('คัดลอกแล้ว','วางข้อความสรุปใน LINE / อีเมล ได้ทันที','bi-clipboard-check-fill')).catch(()=>toast('คัดลอกไม่สำเร็จ',esc(t).replace(/\n/g,'<br>')));};
 }
 function printDaily(){$('#report').innerHTML=reportHtml();document.body.classList.add('rpt');setTimeout(()=>window.print(),150);}
 window.addEventListener('afterprint',()=>document.body.classList.remove('rpt'));
 $('#btnDaily').onclick=dailyPopup;$('#btnDailyTop').onclick=dailyPopup;
+
+/* =====================================================================
+   DAILY LOG — บันทึกผลการตรวจประจำวัน (ชีตแยก) เชื่อมกับแดชบอร์ด
+   ใช้เฉพาะผลของ "จอประชาสัมพันธ์" (คอลัมน์ I) เป็นผลตรวจระดับระบบ (ทุกจอรวมกัน)
+   ===================================================================== */
+const LOG_FIELDS={date:/^วันที่$|^date$/i,sig:/จอประชาสัมพันธ์|signage/i,pwr:/กระแสไฟฟ้า|^power/i,note:/หมายเหตุ|^note/i,fix:/แก้ไขเสร็จ|8[:.]30/,dur:/ระยะเวลา|duration/i,det:/เวลาตรวจพบ|detect/i};
+/* จัดหมวดสาเหตุจากข้อมูลที่บันทึกจริง: คอลัมน์ J (ระบบไฟฟ้า) และคำในหมายเหตุ — ไม่มีคำที่ระบุสาเหตุ = "ไม่ระบุสาเหตุ" */
+const CAUSES={
+  power  :{t:'ระบบไฟฟ้า / เบรกเกอร์',c:'#f5a524',i:'bi-lightning-charge-fill',rule:'คอลัมน์ระบบไฟฟ้า = 1 หรือหมายเหตุมีคำว่า ไฟฟ้า/เบรกเกอร์/ฟิวส์/กระแส'},
+  human  :{t:'ถูกถอดปลั๊ก / สับเบรกเกอร์',c:'#ff3d7f',i:'bi-plug-fill',rule:'หมายเหตุมีคำว่า ถอดปลั๊ก/ถูกสับ/ปิดสวิตช์'},
+  content:{t:'เนื้อหา / ไฟล์หมดอายุ',c:'#7b3fe4',i:'bi-file-earmark-x-fill',rule:'หมายเหตุมีคำว่า ไฟล์/เนื้อหา/หมดอายุ'},
+  other  :{t:'ไม่ระบุสาเหตุ',c:'#98a2b3',i:'bi-question-circle-fill',rule:'หมายเหตุไม่ระบุสาเหตุ'}};
+function causeOf(pwr,note){const t=String(note||'');
+  if(/ไฟล์|เนื้อหา|หมดอายุ|content/i.test(t))return 'content';
+  if(/ถอดปลั๊ก|ถูกสับ|ปิดสวิตช์/.test(t))return 'human';
+  if(pwr||/ไฟฟ้า|ไฟฟม|เบรกเกอร์|ฟิวส์|กระแส|ไฟดับ/.test(t))return 'power';
+  return 'other';}
+function cellTime(c){if(!c||c.v==null||c.v==='')return null;
+  if(Array.isArray(c.v))return c.v[0]*60+(c.v[1]||0);                    // gviz timeofday [h,m,s]
+  if(typeof c.v==='string'&&/^Date\(/.test(c.v)){const p=c.v.match(/-?\d+/g).map(Number);return (p[3]||0)*60+(p[4]||0);}
+  if(typeof c.v==='number'&&c.v>0&&c.v<1)return Math.round(c.v*1440);      // เศษส่วนของวัน
+  const m=String(c.f||c.v).match(/(\d{1,2})[:.](\d{2})/);return m?+m[1]*60+ +m[2]:null;}
+const hm=m=>{if(m==null)return '-';m=Math.round(m);return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;};
+const FIX_MIN=(([h,m])=>h*60+m)(CONFIG.LOG.FIX_BY.split(':').map(Number));
+function parseLog(resp){
+  const cols=resp.table.cols||[],rows=(resp.table.rows||[]).map(r=>r.c||[]);
+  let H=cols.map(c=>(c.label||'').trim());
+  if(H.every(h=>!h)&&rows.length)H=rows.shift().map(c=>cellTxt(c).trim());
+  const col={};Object.entries(LOG_FIELDS).forEach(([k,re])=>col[k]=H.findIndex((h,i)=>re.test(h)&&!Object.values(col).includes(i)));
+  if(col.date<0||col.sig<0)throw new Error('ไม่พบคอลัมน์ “วันที่” หรือ “จอประชาสัมพันธ์” ในบันทึกผลประจำวัน');
+  const map=new Map(),warn=[],t0=today0();
+  rows.forEach((c,ri)=>{
+    if(!c.some(x=>x&&x.v!=null&&x.v!==''))return;                         // แถวว่าง
+    const row=ri+2,d=cellDate(c[col.date]),sc=c[col.sig],g=k=>col[k]>=0?c[col[k]]:null;
+    if(!d){warn.push(`แถว ${row}: อ่านวันที่ไม่ได้ (ตรวจรูปแบบคอลัมน์ A ให้เป็นวันที่ทั้งคอลัมน์)`);return;}
+    if(d>t0){warn.push(`แถว ${row}: วันที่ ${thDate(d)} เป็นวันในอนาคต — ไม่นำมาคำนวณ`);return;}
+    if(!sc||sc.v==null||sc.v===''){warn.push(`แถว ${row} (${thDate(d)}): ยังไม่ได้กรอกผลจอประชาสัมพันธ์`);return;}
+    const k=dKey(d),sig=cellNum(sc)>0?1:0,pwr=cellNum(g('pwr'))>0?1:0;
+    if(map.has(k))warn.push(`วันที่ ${thDate(d)} บันทึกซ้ำ — ใช้แถวล่าสุด (แถว ${row})`);
+    const note=sig?cellTxt(g('note')).trim().replace(/^-+$/,''):'';         // เก็บหมายเหตุเฉพาะวันที่จอพบปัญหา
+    map.set(k,{k,d,sig,pwr:sig?pwr:0,row,note,
+      fix:sig&&col.fix>=0&&g('fix')&&g('fix').v!=null&&g('fix').v!==''?(cellNum(g('fix'))>0?1:0):null,
+      dur:sig&&col.dur>=0?(cellNum(g('dur'))||null):null,det:sig?cellTime(g('det')):null,cause:sig?causeOf(pwr,note):null});
+  });
+  return {days:[...map.values()].sort((a,b)=>a.k<b.k?-1:1),warn};
+}
+function logFromSnapshot(){const L=LOG_SNAPSHOT;
+  return {warn:[],days:L.days.split(',').map(md=>{const d=new Date(L.y,+md.slice(0,2)-1,+md.slice(2)),x=L.inc[md];
+    return {k:dKey(d),d,sig:x?1:0,pwr:x?x[0]:0,row:null,note:x?x[4]:'',fix:x?x[1]:null,dur:x?x[2]||null:null,det:x?cellTime({v:x[3]}):null,cause:x?causeOf(x[0],x[4]):null};})};}
+const logToStore=L=>JSON.stringify({d:L.days.map(x=>[x.k,x.sig,x.pwr,x.fix,x.dur,x.det,x.note,x.row]),w:L.warn});
+function logFromStore(s){const o=JSON.parse(s);return {warn:o.w||[],days:o.d.map(([k,sig,pwr,fix,dur,det,note,row])=>({k,d:new Date(k+'T00:00'),sig,pwr,fix,dur,det,note,row,cause:sig?causeOf(pwr,note):null}))};}
+const LOG_CACHE='dsig_log_v1';
+async function loadLog(){
+  if(!S.log){const c=LS.get(LOG_CACHE,null);try{if(c&&c.p){S.log=logFromStore(c.p);S.logKey=S.logCache=c.p;S.logT=c.t;}}catch(e){console.warn('log cache',e);}}
+  try{
+    const resp=await (window.__prefLog||getLog());window.__prefLog=null;
+    const L=parseLog(resp);if(!L.days.length)throw new Error('ไม่พบข้อมูลในบันทึกผลประจำวัน');
+    const key=logToStore(L),wasLive=S.logLive;S.logLive=true;S.logSnap=false;S.logErr='';S.logT=Date.now();
+    if(key!==S.logCache){S.logCache=key;LS.set(LOG_CACHE,{t:S.logT,p:key});}
+    if(key!==S.logKey){S.logKey=key;S.log=L;return true;}
+    return !wasLive;                                                       // ข้อมูลเดิม: วาดใหม่เฉพาะเมื่อสถานะการเชื่อมต่อเปลี่ยน
+  }catch(e){
+    console.warn('log',e);window.__prefLog=null;const was=S.logLive;S.logLive=false;S.logErr=e.message;
+    if(!S.log){S.log=logFromSnapshot();S.logKey=logToStore(S.log);S.logSnap=true;return true;}
+    return was!==false;
+  }
+}
+/* ---------- สถิติ ---------- */
+function logStats(days){
+  const n=days.length,inc=days.filter(x=>x.sig),ok=n-inc.length,fk=inc.filter(x=>x.fix!=null),fixed=fk.filter(x=>x.fix===1).length;
+  const durs=inc.map(x=>x.dur).filter(v=>v>0),dets=inc.map(x=>x.det).filter(v=>v!=null),avg=a=>a.length?a.reduce((p,q)=>p+q,0)/a.length:null;
+  const cz={};Object.keys(CAUSES).forEach(k=>cz[k]=0);inc.forEach(x=>cz[x.cause]++);
+  return {n,ok,inc,avail:r1(pct(ok,n)),fixed,fixKnown:fk.length,avgDur:avg(durs),avgDet:avg(dets),cz,first:days[0],last:days[n-1]};
+}
+function streaks(days){let cur=0,best=0,run=0;days.forEach(x=>{if(x.sig)run=0;else best=Math.max(best,++run);});for(let i=days.length-1;i>=0&&!days[i].sig;i--)cur++;return {cur,best};}
+function logDays(r=S.logR){const D=S.log?S.log.days:[];if(r==='all')return D;const t=today0();t.setDate(t.getDate()-(+r-1));return D.filter(x=>x.d>=t);}
+const logToday=()=>S.log?S.log.days.find(x=>x.k===dKey(new Date()))||null:null;
+const lastLog=()=>S.log&&S.log.days.length?S.log.days[S.log.days.length-1]:null;
+const WD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+function weekdayStats(days){const w=Array.from({length:7},()=>({n:0,i:0}));days.forEach(x=>{const d=x.d.getDay();w[d].n++;w[d].i+=x.sig;});return w;}
+function monthStats(days){const m=new Map();days.forEach(x=>{const k=x.k.slice(0,7);if(!m.has(k))m.set(k,{k,n:0,i:0,list:[]});const o=m.get(k);o.n++;if(x.sig){o.i++;o.list.push(x);}});return [...m.values()];}
+/* สถานะวันนี้เมื่อยังไม่มีบันทึก: วันทำการหลัง 08:30 น. = ควรบันทึกแล้ว */
+function logDue(){const n=new Date(),wd=n.getDay();return wd>0&&wd<6&&(n.getHours()*60+n.getMinutes())>=FIX_MIN;}
+/* ---------- แสดงผล ---------- */
+function incItem(x){const c=CAUSES[x.cause];
+  return `<div class="inc" data-k="${x.k}" style="--cc:${c.c}"><div class="id"><b>${x.d.getDate()}</b><small>${thDate(x.d,{month:'short',year:'2-digit'})}</small></div><div style="min-width:0">
+    <div><span class="cz"><i class="bi ${c.i}"></i>${c.t}</span>${x.fix===1?`<span class="pill ok">เสร็จก่อน ${CONFIG.LOG.FIX_BY} น.</span>`:x.fix===0?`<span class="pill warn">ไม่เสร็จก่อน ${CONFIG.LOG.FIX_BY} น.</span>`:''}</div>
+    <p>${esc(x.note)||'<span class="no">ไม่มีหมายเหตุ</span>'}</p>
+    <small>วัน${WD[x.d.getDay()]}${x.det!=null?` · ตรวจพบ ${hm(x.det)} น.`:''}${x.dur?` · ดำเนินการ ${fmt(x.dur)} นาที`:''}${x.pwr?' · ระบบไฟฟ้าขัดข้องร่วมด้วย':''}</small></div></div>`;}
+function bindInc(root){root.querySelectorAll('.inc[data-k],i[data-k]').forEach(el=>el.onclick=()=>logPopup(el.dataset.k));}
+function renderLog(){
+  if(!S.log||!S.log.days.length)return;
+  const all=S.log.days,D=logDays(),st=logStats(D),sk=streaks(all),fa=all[0],la=all[all.length-1];
+  $('#logMeta').textContent=`${fmt(all.length)} วันที่ตรวจ · ${thDate(fa.d)} – ${thDate(la.d)} · ${S.logLive?'เชื่อมต่อแบบเรียลไทม์':S.logSnap?'ข้อมูลสำรอง':'ข้อมูลชุดล่าสุดที่บันทึกไว้'}`;
+  $('#logChipT').textContent=(S.logLive?'เชื่อมต่อ':'ออฟไลน์')+' · ล่าสุด '+thDate(la.d,{day:'numeric',month:'short'});
+  const W=[...S.log.warn];if(!S.logLive&&S.logErr)W.unshift('เชื่อมต่อบันทึกผลประจำวันไม่สำเร็จ ('+S.logErr+') — แสดงข้อมูลชุดล่าสุด ระบบจะลองใหม่อัตโนมัติ');
+  $('#logWarn').className='lwarn'+(W.length?' show':'');$('#logWarn').innerHTML=W.length?'<b><i class="bi bi-exclamation-triangle-fill"></i> ตรวจพบข้อสังเกตในบันทึก:</b><br>'+W.slice(0,6).map(esc).join('<br>')+(W.length>6?`<br>… และอีก ${W.length-6} รายการ`:''):'';
+  const C=[
+    ['bi-calendar3','#2f6bff','วันที่ตรวจ',fmt(st.n),'วัน',st.n?`${thDate(st.first.d)} – ${thDate(st.last.d)}`:'ไม่มีบันทึกในช่วงนี้'],
+    ['bi-check-circle-fill','#12b76a','วันจอพร้อมใช้งาน',fmt(st.ok),'วัน',st.n?`อัตราพร้อมใช้งาน ${fp(st.avail)}`:'-'],
+    ['bi-exclamation-octagon-fill','#f04438','วันที่พบปัญหาจอ',fmt(st.inc.length),'วัน',st.inc.length?`ล่าสุด ${thDate(st.inc[st.inc.length-1].d)}`:'ไม่พบปัญหาในช่วงนี้'],
+    ['bi-alarm-fill','#00a3b8',`แก้ไขเสร็จก่อน ${CONFIG.LOG.FIX_BY} น.`,st.fixKnown?fp(pct(st.fixed,st.fixKnown)):'-','',st.fixKnown?`${fmt(st.fixed)} จาก ${fmt(st.fixKnown)} ครั้ง`:'ไม่มีเหตุขัดข้อง'],
+    ['bi-stopwatch-fill','#7b3fe4','เวลาดำเนินการเฉลี่ย',st.avgDur!=null?fmt(Math.round(st.avgDur)):'-',st.avgDur!=null?'นาที':'',st.avgDet!=null?`เวลาตรวจพบเฉลี่ย ${hm(st.avgDet)} น.`:'ไม่มีเหตุขัดข้อง'],
+    ['bi-award-fill','#ff8a1f','ต่อเนื่องไม่พบปัญหาจอ',fmt(sk.cur),'วันตรวจ',`สถิติสูงสุด ${fmt(sk.best)} วันตรวจติดต่อกัน`]];
+  $('#lkpis').innerHTML=C.map(([i,c,t,v,u,sub])=>`<div class="lk" style="--kc:${c}"><div class="t"><i class="bi ${i}"></i>${t}</div><b>${v}${u?`<small>${u}</small>`:''}</b><span title="${esc(sub)}">${esc(sub)}</span></div>`).join('');
+  /* ปฏิทินผลตรวจ (ทั้งหมด) */
+  const by=new Map(all.map(x=>[x.k,x])),t0=today0(),end=t0>la.d?t0:la.d;let h='<div class="heat"><div class="hrow hh"><span></span>'+Array.from({length:31},(_,i)=>`<i>${i+1}</i>`).join('')+'<em>พร้อม/ตรวจ</em></div>';
+  for(let y=fa.d.getFullYear(),m=fa.d.getMonth();y<end.getFullYear()||(y===end.getFullYear()&&m<=end.getMonth());m===11?(y++,m=0):m++){
+    const nd=new Date(y,m+1,0).getDate();let cells='',ck=0,okc=0;
+    for(let d=1;d<=31;d++){
+      if(d>nd){cells+='<i class="x"></i>';continue;}
+      const dt=new Date(y,m,d),k=dKey(dt),r=by.get(k),wd=dt.getDay(),lb=thDate(dt,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+      if(r){ck++;if(!r.sig)okc++;cells+=`<i class="${r.sig?'bad':'ok'}" data-k="${k}" title="${lb} — ${r.sig?'พบปัญหาจอ: '+esc(CAUSES[r.cause].t):'จอปกติ'}"></i>`;}
+      else cells+=dt>t0?'<i class="fut"></i>':`<i class="${wd===0||wd===6?'we':'nc'}" title="${lb} — ${wd===0||wd===6?'วันหยุดสุดสัปดาห์':'ไม่มีบันทึก'}"></i>`;
+    }
+    h+=`<div class="hrow"><span>${thDate(new Date(y,m,1),{month:'short',year:'2-digit'})}</span>${cells}<em>${ck?`${okc}/${ck}`:'-'}</em></div>`;
+  }
+  h+=`</div><div class="hleg"><span><i style="background:#3ccf8e"></i>จอปกติ</span><span><i style="background:#f04438"></i>พบปัญหาจอ</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1px #d5dbe8"></i>วันทำการที่ไม่มีบันทึก (เช่น วันหยุดราชการ)</span><span><i style="background:#eef1f6"></i>เสาร์–อาทิตย์</span></div>`;
+  $('#heat').innerHTML=h;bindInc($('#heat'));
+  /* รายการเหตุขัดข้อง (ตามช่วงที่เลือก) */
+  const inc=[...st.inc].reverse();
+  $('#incNote').textContent=`${fmt(inc.length)} ครั้ง ในช่วงที่เลือก`;
+  $('#incList').innerHTML=inc.length?inc.map(incItem).join(''):'<div class="empty" style="padding:30px 10px"><i class="bi bi-patch-check-fill" style="color:#12b76a"></i>ไม่พบเหตุขัดข้องของจอในช่วงนี้</div>';bindInc($('#incList'));
+  $('#czNote').textContent=st.inc.length?`${fmt(st.inc.length)} ครั้ง ในช่วงที่เลือก`:'';
+  renderLogCharts(D,st);
+}
+function renderLogCharts(D,st){
+  if(!chartOK||!S.log)return;D=D||logDays();st=st||logStats(D);
+  const M=monthStats(S.log.days);
+  mk('cLogM',{type:'bar',data:{labels:M.map(o=>thDate(new Date(o.k+'-01T00:00'),{month:'short',year:'2-digit'})),datasets:[
+    {type:'line',label:'% วันจอพร้อมใช้งาน',data:M.map(o=>r1(pct(o.n-o.i,o.n))),yAxisID:'y1',borderColor:'#12b76a',backgroundColor:'rgba(18,183,106,.12)',fill:true,tension:.3,pointRadius:4,pointBackgroundColor:'#fff',pointBorderWidth:2.5,order:0},
+    {label:'วันที่พบปัญหาจอ',data:M.map(o=>o.i),backgroundColor:'#f04438',borderRadius:6,maxBarThickness:34,order:1},
+    {label:'วันที่ตรวจ',data:M.map(o=>o.n),backgroundColor:'#dfe6f5',borderRadius:6,maxBarThickness:34,order:2,hidden:true}]},
+    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'},tooltip:{callbacks:{afterBody:it=>{const o=M[it[0].dataIndex];return `ตรวจ ${o.n} วัน · พร้อม ${o.n-o.i} วัน`;}}}},
+      scales:{x:{grid:{display:false}},y:{...grid,beginAtZero:true,suggestedMax:5,title:{display:true,text:'วัน'}},y1:{position:'right',min:0,max:100,grid:{display:false},ticks:{callback:v=>v+'%'}}},
+      onClick:(e,el,ch)=>{const p=ch.getElementsAtEventForMode(e,'index',{intersect:false},false);if(p.length)monthPopup(M[p[0].index]);}}});
+  const ck=Object.keys(CAUSES).filter(k=>st.cz[k]>0);
+  if(ck.length)donut('cLogC',ck.map(k=>CAUSES[k].t),ck.map(k=>st.cz[k]),ck.map(k=>CAUSES[k].c),'ครั้ง',i=>causePopup(ck[i],D));
+  else donut('cLogC',['ไม่พบปัญหา'],[0],['#eef1f7'],'ครั้ง',()=>{});
+  const w=weekdayStats(D),wi=[1,2,3,4,5,6,0].filter(d=>w[d].n);
+  mk('cLogW',{type:'bar',data:{labels:wi.map(d=>WD[d]),datasets:[{label:'% วันที่พบปัญหาจอ',data:wi.map(d=>r1(pct(w[d].i,w[d].n))),backgroundColor:wi.map(d=>d===1?'#ff3d7f':'#7b3fe4'),borderRadius:6,maxBarThickness:40}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const d=wi[c.dataIndex];return ` พบปัญหา ${w[d].i} จาก ${w[d].n} วันตรวจ (${fp(pct(w[d].i,w[d].n))})`;}}}},
+      scales:{x:{grid:{display:false}},y:{...grid,beginAtZero:true,ticks:{callback:v=>v+'%'}}}}});
+}
+function logPopup(k){
+  const x=S.log&&S.log.days.find(d=>d.k===k);if(!x)return;cur={type:'log',id:k};const c=x.sig?CAUSES[x.cause]:null;
+  modal({icon:`<i class="bi ${x.sig?'bi-exclamation-octagon-fill':'bi-check-circle-fill'}"></i>`,color:gradOf(x.sig?'#e5383b':'#0fa968'),
+    title:`ผลตรวจจอประชาสัมพันธ์ ${thDate(x.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`,sub:`บันทึกผลการตรวจประจำวัน${x.row?` · แถวที่ ${x.row} ในชีต`:''}`,
+    body:`<div class="mgrid">
+      <div class="fld"><div class="k"><i class="bi bi-display"></i>ผลตรวจจอประชาสัมพันธ์</div><div class="v">${x.sig?'<span class="pill bad">พบปัญหา</span>':'<span class="pill ok">ปกติ</span>'}</div></div>
+      ${x.sig?`<div class="fld"><div class="k"><i class="bi ${c.i}"></i>สาเหตุ (จัดหมวดอัตโนมัติ)</div><div class="v" style="color:${c.c}">${c.t}</div><small style="color:var(--muted);font-size:11.5px">${esc(c.rule)}</small></div>
+      <div class="fld"><div class="k"><i class="bi bi-lightning-charge"></i>ระบบกระแสไฟฟ้า</div><div class="v">${x.pwr?'ขัดข้องร่วมด้วย':'ปกติ'}</div></div>
+      <div class="fld"><div class="k"><i class="bi bi-clock"></i>เวลาตรวจพบ</div><div class="v">${x.det!=null?hm(x.det)+' น.':'-'}</div></div>
+      <div class="fld"><div class="k"><i class="bi bi-stopwatch"></i>ระยะเวลาดำเนินการ</div><div class="v">${x.dur?fmt(x.dur)+' นาที':'-'}</div></div>
+      <div class="fld"><div class="k"><i class="bi bi-alarm"></i>แก้ไขเสร็จก่อน ${CONFIG.LOG.FIX_BY} น.</div><div class="v">${x.fix===1?'<span class="pill ok">ใช่</span>':x.fix===0?'<span class="pill warn">ไม่ใช่</span>':'-'}</div></div>
+      <div class="fld wide"><div class="k"><i class="bi bi-chat-left-text"></i>หมายเหตุ</div><div class="v" style="font-size:14px;font-weight:400">${esc(x.note)||'-'}</div></div>`
+      :`<div class="fld wide"><div class="k"><i class="bi bi-info-circle"></i>รายละเอียด</div><div class="v" style="font-size:14px;font-weight:400">การตรวจเช้าไม่พบปัญหาของระบบจอประชาสัมพันธ์</div></div>`}
+      <div class="fld wide" style="background:#f0fbf5;border-color:#c8ecd8"><div class="k" style="color:#0b8f52"><i class="bi bi-info-circle-fill"></i>ขอบเขตข้อมูล</div><div class="v" style="font-size:13px;font-weight:400">ผลตรวจระดับระบบ (ทุกจอรวมกัน) จากบันทึกผลการตรวจประจำวัน — ใช้เฉพาะผลของจอประชาสัมพันธ์</div></div></div>`,
+    foot:'<span class="muted">กด ← → เพื่อเลื่อนวัน</span><button class="btn" id="mPrev"><i class="bi bi-chevron-left"></i>วันก่อนหน้า</button><button class="btn" id="mNext">วันถัดไป<i class="bi bi-chevron-right"></i></button>'});
+  $('#mPrev').onclick=()=>navLog(-1);$('#mNext').onclick=()=>navLog(1);
+}
+function navLog(d){const D=S.log.days;let i=D.findIndex(x=>x.k===cur.id);i=(i+d+D.length)%D.length;logPopup(D[i].k);}
+function incListPopup(title,sub,L,color){
+  modal({icon:'<i class="bi bi-journal-x"></i>',color:gradOf(color||'#e5383b'),title,sub,body:L.length?`<div class="incl" style="max-height:none">${[...L].reverse().map(incItem).join('')}</div>`:'<div class="empty"><i class="bi bi-patch-check-fill" style="color:#12b76a"></i>ไม่พบเหตุขัดข้องของจอ</div>',foot:'<span class="muted">คลิกรายการเพื่อดูรายละเอียด</span>'});
+  bindInc($('#mBody'));}
+const monthPopup=o=>incListPopup(`เหตุขัดข้องของจอ เดือน${thDate(new Date(o.k+'-01T00:00'),{month:'long',year:'numeric'})}`,`ตรวจ ${o.n} วัน · พร้อมใช้งาน ${o.n-o.i} วัน (${fp(pct(o.n-o.i,o.n))}) · พบปัญหา ${o.i} วัน`,o.list);
+const causePopup=(k,D)=>incListPopup(`สาเหตุ: ${CAUSES[k].t}`,`เกณฑ์การจัดหมวด: ${esc(CAUSES[k].rule)}`,D.filter(x=>x.sig&&x.cause===k),CAUSES[k].c);
+$$('#logSeg button').forEach(b=>b.onclick=()=>{S.logR=b.dataset.r;$$('#logSeg button').forEach(x=>x.classList.toggle('on',x===b));renderLog();});
+$('#logChip').onclick=()=>$('#logSec').scrollIntoView({behavior:'smooth'});
 
 /* Ticker */
 function renderTicker(){
@@ -1119,6 +1374,7 @@ function renderTicker(){
     kindsIn().map(k=>`${TYPES[k].t} <b>${fmt(cntK(R,k))}</b>`).join(' · '),
     lastK?`ติดตั้งล่าสุดเมื่อ <b>${thDate(new Date(lastK+'T00:00'),{day:'numeric',month:'long',year:'numeric'})}</b>`:'',
     empty.length?`อาคารที่ยังไม่มีจอประชาสัมพันธ์: ${empty.map(b=>esc(b)+(noteOf(b)?' ('+esc(noteOf(b))+')':'')).join(', ')}`:'',
+    ...(S.log&&S.log.days.length?(()=>{const L=logStats(S.log.days),k=streaks(S.log.days);return [`บันทึกผลตรวจประจำวัน ${fmt(L.n)} วัน จอพร้อมใช้งาน <b>${fp(L.avail)}</b>`,`จอไม่พบปัญหาต่อเนื่อง <b>${fmt(k.cur)}</b> วันตรวจ`];})():[]),
     `ส่งข่าวประชาสัมพันธ์ / แจ้งปัญหาจอ ติดต่อ ${esc(CONFIG.CONTACT.name)} โทร <b>${esc(CONFIG.CONTACT.tel)}</b>`,
     `ข้อมูลอัปเดตอัตโนมัติจาก Google Sheets ทุก ${CONFIG.REFRESH_MIN} นาที · แสดงเฉพาะข้อมูลระดับ 1`
   ].filter(Boolean);
@@ -1131,7 +1387,7 @@ function renderFlow(){
   const F=[['bi-megaphone-fill','#ff8a1f','รับข่าวสาร/กิจกรรม','หน่วยงาน สาขา สโมสรนิสิต ส่งข่าว กิจกรรม ข้อมูลวิชาการ ผ่านแบบฟอร์ม'],
     ['bi-shield-check','#ff3d7f','ตรวจสอบ & อนุมัติ','ตรวจความถูกต้อง ภาษา ภาพ และลิขสิทธิ์ ก่อนเผยแพร่'],
     ['bi-display','#7b3fe4','เผยแพร่ขึ้นจอ','Digital Signage · Smart TV · ป้ายไฟวิ่ง ตามตารางเวลาและกลุ่มเป้าหมาย'],
-    ['bi-clipboard2-check-fill','#00a3b8','ตรวจความพร้อมประจำวัน','เช็คจอเปิด/เนื้อหาเป็นปัจจุบัน แล้วบันทึกสถานะใน Google Sheets'],
+    ['bi-clipboard2-check-fill','#00a3b8','ตรวจความพร้อมประจำวัน','เช็คจอเปิด/เนื้อหาเป็นปัจจุบัน แล้วบันทึกในบันทึกผลประจำวันและทะเบียนอุปกรณ์'],
     ['bi-speedometer2','#2f6bff','Dashboard Real-time','ประมวลผลอัตโนมัติทุก '+CONFIG.REFRESH_MIN+' นาที แสดงผังและสถานะ'],
     ['bi-briefcase-fill','#0fa968','รายงานผู้บริหาร','รายงานประจำวัน ข้อค้นพบ และข้อเสนอแนะเพื่อการตัดสินใจ']];
   $('#flow').innerHTML=F.map(([i,c,t,d],n)=>`<div class="fs" style="--fc:${c}"><div class="fi"><em>${n+1}</em><i class="bi ${i}"></i></div><b>${t}</b><small>${d}</small></div>`).join('');
@@ -1257,8 +1513,8 @@ function kpiPopup(k){
 document.addEventListener('keydown',e=>{
   if(!$('#mask').classList.contains('show')){if(e.key==='Enter'&&e.target.matches('.kpi,.bt'))e.target.click();return;}
   if(e.key==='Escape'){stopKiosk();closeModal();}
-  if(e.key==='ArrowRight'){if(cur.type==='rec')navRec(1);else if(cur.type==='bld')navBld(1);}
-  if(e.key==='ArrowLeft'){if(cur.type==='rec')navRec(-1);else if(cur.type==='bld')navBld(-1);}
+  if(e.key==='ArrowRight'){if(cur.type==='rec')navRec(1);else if(cur.type==='bld')navBld(1);else if(cur.type==='log')navLog(1);}
+  if(e.key==='ArrowLeft'){if(cur.type==='rec')navRec(-1);else if(cur.type==='bld')navBld(-1);else if(cur.type==='log')navLog(-1);}
 });
 
 /* EXECUTIVE */
@@ -1272,13 +1528,15 @@ function renderExec(){
   const top=[...act].sort((a,b)=>b.n-a.n)[0],today=today0();
   const last=S.dates.length?new Date(S.dates[S.dates.length-1]+'T00:00'):null,since=last?Math.round((today-last)/864e5):0;
   const chkToday=hasChk()?sum(R.filter(r=>r.chk&&chkAge(r)<=0),'n'):0;
+  const LS_ok=()=>!!(S.log&&S.log.days.length),LG=LS_ok()?logStats(S.log.days):null,LK=LS_ok()?streaks(S.log.days):null;
   const gB=act.length/Math.max(1,per.length),gS=total?ok/total:0,gQ=R.length?(R.length-na.length)/R.length:0;
   /* T = [เกณฑ์ดี, เกณฑ์พอใช้, คำเมื่อต่ำกว่าเกณฑ์] — ความพร้อมใช้งานใช้เป้าหมายเดียวกับรายงานประจำวัน */
   const g=(v,lb,sub,ic,T=[80,50,'ควรขยาย'])=>{const p=r1(v*100),c=p>=T[0]?'#12b76a':p>=T[1]?'#f5a524':'#f04438',t=p>=T[0]?(T[0]===CONFIG.READY_TARGET?'ผ่านเป้าหมาย':'ดี'):p>=T[1]?(T[0]===CONFIG.READY_TARGET?'ต่ำกว่าเป้าหมาย':'พอใช้'):T[2],C=2*Math.PI*34;
     return `<div class="gauge"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="#eef1f7" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="${p%1?14:17}" fill="#18203d">${fp(p)}</text></svg><div><b><i class="bi ${ic}"></i> ${lb}</b><span class="gt" style="background:${c}1f;color:${c}">${t}</span><small>${sub}</small></div></div>`;};
   $('#gauges').innerHTML=g(gB,'ความครอบคลุมอาคาร',`มีจอประชาสัมพันธ์ ${act.length} จาก ${per.length} อาคาร`,'bi-buildings')
     +g(gS,'ความพร้อมใช้งานอุปกรณ์',`สถานะปกติ ${ok} จาก ${total} เครื่อง · เป้าหมาย ≥ ${CONFIG.READY_TARGET}%`,'bi-activity',[CONFIG.READY_TARGET,80,'ต้องเร่งแก้ไข'])
-    +(hasChk()?g(total?chkToday/total:0,'ตรวจสอบประจำวัน',`ตรวจแล้ววันนี้ ${chkToday} จาก ${total} เครื่อง`,'bi-calendar2-check',[100,50,'ค้างตรวจมาก'])
+    +(!hasChk()&&LS_ok()?g(LG.avail/100,'วันจอพร้อมใช้งาน (บันทึกประจำวัน)',`พร้อม ${fmt(LG.ok)} จาก ${fmt(LG.n)} วันตรวจ · เป้าหมาย ≥ ${CONFIG.READY_TARGET}%`,'bi-journal-check',[CONFIG.READY_TARGET,80,'ต้องเร่งแก้ไข'])
+     :hasChk()?g(total?chkToday/total:0,'ตรวจสอบประจำวัน',`ตรวจแล้ววันนี้ ${chkToday} จาก ${total} เครื่อง`,'bi-calendar2-check',[100,50,'ค้างตรวจมาก'])
       :g(total?vis/total:0,'สัดส่วนจอแสดงภาพ/วิดีโอ',`Digital Signage + Smart TV ${vis} จาก ${total} เครื่อง`,'bi-display'))
     +g(gQ,'ความครบถ้วนของข้อมูล',`${R.length-na.length} จาก ${R.length} แถว มีวันที่ ประเภท สถานะ${hasId?' และรหัสอุปกรณ์':''}ครบ`,'bi-clipboard2-check');
   const I=[];
@@ -1303,13 +1561,35 @@ function renderExec(){
     if(mis.length)I.push({lvl:'mid',ic:'bi-signpost-split',t:`รหัสอุปกรณ์ไม่ตรงกับอาคาร ${mis.length} แถว`,ev:mis.map(r=>`แถว ${r.row}: <b>${esc(r.devId)}</b> แต่ระบุอาคาร ${esc(r.b)}`).join('<br>'),ac:'ตรวจสอบว่าอุปกรณ์อยู่อาคารใด แล้วแก้คอลัมน์อาคาร (B) หรือรหัสอุปกรณ์ (P) ให้ตรงกัน',go:()=>recPopup(mis[0].id)});
     if(!noId.length&&!dup.length&&!mis.length)I.push({lvl:'good',ic:'bi-upc-scan',t:`รหัสอุปกรณ์ครบถ้วนและถูกต้อง ${R.length} เครื่อง`,ev:R.map(r=>`<b>${esc(r.devId)}</b>`).join(' · '),ac:'ใช้รหัสอุปกรณ์อ้างอิงทุกครั้งเมื่อแจ้งซ่อม ตรวจนับครุภัณฑ์ และติดฉลากรหัสที่ตัวเครื่อง',go:()=>{S.sort={k:'devId',dir:1};renderData();$('#dataSec').scrollIntoView({behavior:'smooth'});}});
   }
-  if(!hasChk())I.push({lvl:'mid',ic:'bi-calendar2-x',t:'ยังไม่มีการบันทึกวันที่ตรวจสอบประจำวัน',ev:'ไม่สามารถยืนยันได้ว่าสถานะ “ปกติ” เป็นข้อมูลของวันนี้',ac:'เพิ่มคอลัมน์ Q “วันที่ตรวจสอบล่าสุด” และอัปเดตทุกเช้าพร้อมคอลัมน์สถานะ ระบบจะแสดงอุปกรณ์ที่ค้างตรวจอัตโนมัติ',go:()=>stdPopup()});
-  else{const od=R.filter(r=>!r.chk||chkAge(r)>0);if(od.length)I.push({lvl:'mid',ic:'bi-calendar2-x',t:`ยังไม่ตรวจสอบวันนี้ ${od.length} เครื่อง`,ev:od.slice(0,8).map(r=>`<b>${esc(r.b)}</b> ${esc(r.loc)} — ${esc(chkTxt(r))}`).join('<br>'),ac:'ตรวจความพร้อม (เปิดจอ เนื้อหาเป็นปัจจุบัน เครือข่ายเชื่อมต่อ) แล้วอัปเดตชีต',go:()=>recPopup(od[0].id)});}
+  if(LS_ok()){
+    const t=logToday(),la=lastLog(),regBad=sum(bad,'n');
+    /* ความสอดคล้องระหว่างบันทึกตรวจเช้ากับทะเบียนอุปกรณ์ */
+    if(t&&t.sig&&!regBad)I.push({lvl:'high',ic:'bi-arrow-left-right',t:'บันทึกตรวจเช้าวันนี้พบปัญหาจอ แต่ทะเบียนอุปกรณ์ยังเป็น “ปกติ” ทุกเครื่อง',ev:`บันทึกผลประจำวัน ${thDate(t.d)}: ${esc(CAUSES[t.cause].t)}${t.note?' — '+esc(t.note):''}`,ac:'ระบุว่าเครื่องใดขัดข้อง แล้วปรับคอลัมน์สถานะในทะเบียนอุปกรณ์ให้ตรงกับผลตรวจ (เมื่อแก้ไขเสร็จให้เปลี่ยนกลับเป็น “ปกติ”)',go:()=>logPopup(t.k)});
+    if(t&&!t.sig&&regBad)I.push({lvl:'mid',ic:'bi-arrow-left-right',t:`ทะเบียนมีอุปกรณ์ชำรุด ${regBad} เครื่อง แต่บันทึกตรวจเช้าวันนี้ระบุว่าจอปกติ`,ev:bad.map(r=>`<b>${esc(r.devId||r.b)}</b> ${esc(r.loc)} — ${esc(r.status)}`).join('<br>'),ac:'ตรวจสอบว่าซ่อมเสร็จแล้วหรือไม่ แล้วปรับข้อมูลให้ตรงกันทั้งสองชีต',go:()=>kpiPopup('bad')});
+    if(!t&&logDue())I.push({lvl:'mid',ic:'bi-journal-x',t:'ยังไม่มีบันทึกผลตรวจเช้าของวันนี้',ev:`บันทึกล่าสุด ${thDate(la.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`,ac:`ตรวจความพร้อมจอและบันทึกผลในบันทึกผลประจำวันภายใน ${CONFIG.LOG.FIX_BY} น.`,go:()=>$('#logSec').scrollIntoView({behavior:'smooth'})});
+    if(LG.inc.length){
+      const pw=LG.cz.power,hu=LG.cz.human,co=LG.cz.content;
+      if(LG.inc.length>=3&&pw/LG.inc.length>=.5)I.push({lvl:'mid',ic:'bi-lightning-charge-fill',t:`สาเหตุหลักที่จอขัดข้องคือระบบไฟฟ้า ${pw} จาก ${LG.inc.length} ครั้ง (${P0(pw,LG.inc.length)}%)`,ev:LG.inc.filter(x=>x.cause==='power').slice(-6).map(x=>`${thDate(x.d)} — ${esc(x.note||'ระบบไฟฟ้าขัดข้อง')}`).join('<br>'),
+        ac:'ตั้งค่าจอ/ป้ายให้เปิดเองเมื่อไฟฟ้ากลับมา (Power-on auto start) ใช้เครื่องสำรองไฟ (UPS) กับจอหลัก และประสานงานอาคารเพื่อแจ้งล่วงหน้าเมื่อมีการตัดไฟ',go:()=>causePopup('power',S.log.days)});
+      if(hu)I.push({lvl:'info',ic:'bi-plug-fill',t:`จอขัดข้องจากการถอดปลั๊ก/สับเบรกเกอร์ ${hu} ครั้ง`,ev:LG.inc.filter(x=>x.cause==='human').map(x=>`${thDate(x.d)} — ${esc(x.note)}`).join('<br>'),ac:'ติดป้าย “ห้ามถอดปลั๊ก/ห้ามสับเบรกเกอร์” ใช้ปลั๊กแบบล็อกหรือฝาครอบเบรกเกอร์ที่จุดติดตั้ง',go:()=>causePopup('human',S.log.days)});
+      if(co)I.push({lvl:'info',ic:'bi-file-earmark-x-fill',t:`จอขัดข้องจากเนื้อหา/ไฟล์หมดอายุ ${co} ครั้ง`,ev:LG.inc.filter(x=>x.cause==='content').map(x=>`${thDate(x.d)} — ${esc(x.note)}`).join('<br>'),ac:'กำหนดวันหมดอายุของเนื้อหาในระบบจัดการเนื้อหา และตรวจรายการเนื้อหาที่จะหมดอายุทุกเช้าวันจันทร์',go:()=>causePopup('content',S.log.days)});
+      /* วันจันทร์ (หลังวันหยุด) — แสดงเมื่ออัตราสูงกว่าวันอื่นอย่างน้อย 1.5 เท่า และเกิดอย่างน้อย 3 ครั้ง */
+      const w=weekdayStats(S.log.days),mo=w[1],oth=w.reduce((a,o,i)=>i===1?a:{n:a.n+o.n,i:a.i+o.i},{n:0,i:0}),rm=pct(mo.i,mo.n),ro=pct(oth.i,oth.n);
+      if(mo.i>=3&&rm>=1.5*ro)I.push({lvl:'info',ic:'bi-calendar-week-fill',t:`วันจันทร์พบปัญหาจอบ่อยกว่าวันอื่น ${fp(rm)} เทียบกับ ${fp(ro)}`,ev:`วันจันทร์พบปัญหา ${mo.i} จาก ${mo.n} วันตรวจ · วันอื่นรวม ${oth.i} จาก ${oth.n} วันตรวจ`,ac:'ปัญหาที่เกิดช่วงวันหยุดถูกพบในเช้าวันจันทร์ — ตรวจเช็คจอบ่ายวันศุกร์ก่อนวันหยุด และตั้งเวลาเปิด–ปิดจออัตโนมัติ',go:()=>incListPopup('เหตุขัดข้องที่พบในวันจันทร์',`${mo.i} จาก ${mo.n} วันตรวจ`,S.log.days.filter(x=>x.sig&&x.d.getDay()===1),'#ff3d7f')});
+      if(LG.fixKnown){const fr=pct(LG.fixed,LG.fixKnown);
+        if(LG.fixed===LG.fixKnown)I.push({lvl:'good',ic:'bi-alarm-fill',t:`แก้ไขเสร็จก่อน ${CONFIG.LOG.FIX_BY} น. ทุกครั้ง (${LG.fixKnown} ครั้ง)`,ev:`เวลาดำเนินการเฉลี่ย ${LG.avgDur!=null?fmt(Math.round(LG.avgDur))+' นาที':'-'}`,ac:'คงมาตรฐานการตรวจเช้าก่อนเริ่มการเรียนการสอน',go:()=>$('#logSec').scrollIntoView({behavior:'smooth'})});
+        else I.push({lvl:fr>=80?'info':'mid',ic:'bi-alarm-fill',t:`แก้ไขเสร็จก่อน ${CONFIG.LOG.FIX_BY} น. ${LG.fixed} จาก ${LG.fixKnown} ครั้ง (${fp(fr)})`,ev:LG.inc.filter(x=>x.fix===0).map(x=>`${thDate(x.d)} — ${esc(x.note||CAUSES[x.cause].t)}${x.dur?` (${x.dur} นาที)`:''}`).join('<br>'),ac:'กรณีแก้ไขไม่ทันเวลา ให้แจ้งเจ้าของเนื้อหา/ผู้ดูแลอาคารทันที และบันทึกเวลาที่กลับมาใช้งานได้',go:()=>incListPopup(`เหตุที่แก้ไขไม่เสร็จก่อน ${CONFIG.LOG.FIX_BY} น.`,'',S.log.days.filter(x=>x.sig&&x.fix===0),'#f5a524')});}
+    }
+    if(LK.cur>=10)I.push({lvl:'good',ic:'bi-award-fill',t:`จอไม่พบปัญหาต่อเนื่อง ${LK.cur} วันตรวจ`,ev:`ตั้งแต่ ${S.log.days[S.log.days.length-LK.cur]?thDate(S.log.days[S.log.days.length-LK.cur].d):'-'} · สถิติสูงสุด ${LK.best} วันตรวจ`,ac:'รักษาการตรวจเช้าและบันทึกผลอย่างต่อเนื่อง',go:()=>$('#logSec').scrollIntoView({behavior:'smooth'})});
+  }
+  if(!hasChk()&&!LS_ok())I.push({lvl:'mid',ic:'bi-calendar2-x',t:'ยังไม่มีการบันทึกวันที่ตรวจสอบประจำวัน',ev:'ไม่สามารถยืนยันได้ว่าสถานะ “ปกติ” เป็นข้อมูลของวันนี้',ac:'เพิ่มคอลัมน์ Q “วันที่ตรวจสอบล่าสุด” และอัปเดตทุกเช้าพร้อมคอลัมน์สถานะ ระบบจะแสดงอุปกรณ์ที่ค้างตรวจอัตโนมัติ',go:()=>stdPopup()});
+  else if(hasChk()){const od=R.filter(r=>!r.chk||chkAge(r)>0);if(od.length)I.push({lvl:'mid',ic:'bi-calendar2-x',t:`ยังไม่ตรวจสอบวันนี้ ${od.length} เครื่อง`,ev:od.slice(0,8).map(r=>`<b>${esc(r.b)}</b> ${esc(r.loc)} — ${esc(chkTxt(r))}`).join('<br>'),ac:'ตรวจความพร้อม (เปิดจอ เนื้อหาเป็นปัจจุบัน เครือข่ายเชื่อมต่อ) แล้วอัปเดตชีต',go:()=>recPopup(od[0].id)});}
   if(!bad.length)I.push({lvl:'good',ic:'bi-patch-check-fill',t:'อุปกรณ์ทุกเครื่องพร้อมใช้งาน',ev:`ปกติ ${ok} จาก ${total} เครื่อง`,ac:'ตรวจสอบประจำวัน ทำความสะอาดหน้าจอ และอัปเดตเนื้อหาให้เป็นปัจจุบันอย่างสม่ำเสมอ',go:()=>kpiPopup('ok')});
   const ord={high:0,mid:1,info:2,good:3};I.sort((a,b)=>ord[a.lvl]-ord[b.lvl]);
   $('#execSum').innerHTML=`<i class="bi bi-quote"></i> ณ ${thDate(today,{day:'numeric',month:'long',year:'numeric'})} คณะวิศวกรรมศาสตร์มีจุดให้บริการระบบจอประชาสัมพันธ์ดิจิทัล <b>${fmt(total)} จุด</b> ใน <b>${uniqLoc(R)} ตำแหน่ง</b> ครอบคลุม <b>${act.length} จาก ${per.length} อาคาร</b>
     ประกอบด้วย ${kindsIn().map(k=>`${TYPES[k].t} ${fmt(cntK(R,k))}`).join(' · ')} อุปกรณ์พร้อมใช้งาน <b>${fmt(ok)} เครื่อง (${fp(pct(ok,total))})</b>
-    ${last?`ติดตั้งล่าสุด ${thDate(last)} (ผ่านมา ${fmt(since)} วัน)`:''}${bad.length?`<br><span style="color:#d12c20">ประเด็นเร่งด่วน:</span> อุปกรณ์ชำรุด/รอซ่อม ${sum(bad,'n')} เครื่อง`:''}`;
+    ${last?`ติดตั้งล่าสุด ${thDate(last)} (ผ่านมา ${fmt(since)} วัน)`:''}
+    ${LS_ok()?`<br>จาก<b>บันทึกผลการตรวจประจำวัน ${fmt(LG.n)} วัน</b> (${thDate(LG.first.d)} – ${thDate(LG.last.d)}) จอพร้อมใช้งาน <b>${fmt(LG.ok)} วัน (${fp(LG.avail)})</b> พบปัญหา ${fmt(LG.inc.length)} วัน${LG.inc.length?` สาเหตุหลัก${CAUSES[Object.keys(LG.cz).sort((a,b)=>LG.cz[b]-LG.cz[a])[0]].t} ${Object.values(LG.cz).reduce((a,b)=>Math.max(a,b),0)} ครั้ง${LG.fixKnown?` · แก้ไขเสร็จก่อน ${CONFIG.LOG.FIX_BY} น. ${LG.fixed} จาก ${LG.fixKnown} ครั้ง`:''}`:''} · ไม่พบปัญหาต่อเนื่อง ${fmt(LK.cur)} วันตรวจ`:''}${bad.length?`<br><span style="color:#d12c20">ประเด็นเร่งด่วน:</span> อุปกรณ์ชำรุด/รอซ่อม ${sum(bad,'n')} เครื่อง`:''}`;
   $('#insights').innerHTML=I.map((x,i)=>`<div class="ins" data-i="${i}" style="--lc:${LV[x.lvl][1]};--lb:${LV[x.lvl][2]}"><div class="ih"><span class="ii"><i class="bi ${x.ic}"></i></span><b>${esc(x.t)}</b><span class="lv">${LV[x.lvl][0]}</span></div>
     <div class="ie"><span>หลักฐาน:</span> ${x.ev}</div><div class="ia"><i class="bi bi-lightbulb-fill"></i> <span>ข้อเสนอแนะ:</span> ${esc(x.ac)}</div></div>`).join('');
   $$('#insights .ins').forEach(el=>el.onclick=()=>I[+el.dataset.i].go());
@@ -1324,6 +1604,9 @@ function stdPopup(){
   modal({icon:'<i class="bi bi-clipboard2-check-fill"></i>',color:gradOf('#7b3fe4'),title:'มาตรฐานการกรอกข้อมูล (ระดับ 1)',sub:'ชีตนี้ใช้เฉพาะข้อมูลจุดติดตั้งและรายการอุปกรณ์ระบบจอประชาสัมพันธ์',
     body:`<div class="tw" style="max-height:none"><table class="std"><thead><tr><th>คอลัมน์</th><th>หัวคอลัมน์</th><th>ความจำเป็น</th><th>ค่าที่กรอก</th><th>ตัวอย่าง</th></tr></thead><tbody>${SCHEMA.map(x=>`<tr><td><b>${x.col}</b></td><td>${esc(x.name)}</td><td>${x.need}</td><td>${esc(x.vals)}</td><td>${esc(x.ex)}</td></tr>`).join('')}</tbody></table></div>
       <div class="pnote"><b><i class="bi bi-calendar2-check"></i> ขั้นตอนตรวจความพร้อมประจำวัน (แนะนำ ทุกเช้าก่อน 08:30 น.):</b> ① เปิดจอ/ป้ายตามเวลา ② เนื้อหาที่แสดงเป็นปัจจุบัน ไม่มีข่าวหมดอายุ ③ ภาพ เสียง ข้อความแสดงครบ ④ เชื่อมต่อเครือข่ายได้ → อัปเดตคอลัมน์ N (สถานะ) และ Q (วันที่ตรวจสอบล่าสุด) แดชบอร์ดจะอัปเดตภายใน ${CONFIG.REFRESH_MIN} นาที</div>
+      <div class="pnote" style="border-color:#c9e3f7;background:#f2f9ff;color:#1f4f7a"><b><i class="bi bi-journal-check"></i> บันทึกผลการตรวจประจำวัน (ชีตแยก) — คอลัมน์ที่แดชบอร์ดใช้:</b><br>
+        A วันที่ (วว/ดด/ปปปป ค.ศ. หนึ่งแถวต่อวัน) · I จอประชาสัมพันธ์ (0 = ปกติ, 1 = พบปัญหา) · J ระบบกระแสไฟฟ้า (0/1) · L หมายเหตุ (ระบุสาเหตุ เช่น ไฟฟ้าดับ เบรกเกอร์ ถอดปลั๊ก ไฟล์หมดอายุ) · P แก้ไขเสร็จก่อน ${CONFIG.LOG.FIX_BY} น. (0/1) · U ระยะเวลาดำเนินการ (นาที) · W เวลาตรวจพบ (ชช:นน)<br>
+        <span style="color:#5a6b80">ตั้งรูปแบบคอลัมน์ A เป็น “วันที่” ทั้งคอลัมน์ · ระบบจัดหมวดสาเหตุจากคอลัมน์ J และคำในหมายเหตุ จึงควรระบุสาเหตุให้ชัดเจน</span></div>
       <div class="pnote" style="border-color:#fbd3cf;background:#fff6f5;color:#8a2a20"><b><i class="bi bi-exclamation-triangle-fill"></i> ห้ามบันทึกในชีตนี้:</b> ชื่อบัญชีผู้ดูแล รหัสผ่าน CMS/Wi-Fi, IP Address, ช่องทางควบคุมจอระยะไกล หรือข้อมูลส่วนบุคคล — ให้เก็บในไฟล์แยกที่จำกัดสิทธิ์ เพราะชีตนี้เปิดอ่านได้ทุกคนที่มีลิงก์</div>`,
     foot:'<span class="muted">ตั้ง Dropdown ที่คอลัมน์ N และ O: เมนู ข้อมูล › การตรวจสอบข้อมูล · หากเพิ่มคอลัมน์ P/Q ระบบจะดึงมาแสดงอัตโนมัติ</span>'});
 }
@@ -1344,14 +1627,14 @@ $('#btnCsv').onclick=()=>{
 };
 setInterval(()=>{countdown--;if(countdown<=0)load();const m=Math.max(0,Math.floor(countdown/60)),s=Math.max(0,countdown%60);$('#cnt').textContent=`${m}:${String(s).padStart(2,'0')} นาที`;},1000);
 /* เปลี่ยนวัน (เปิดค้างบนจอ) → รีเฟรชรายงานประจำวันอัตโนมัติ */
-let dayNow=dKey(new Date());setInterval(()=>{const k=dKey(new Date());if(k!==dayNow){dayNow=k;renderDaily();renderExec();load();}},60000);
+let dayNow=dKey(new Date());setInterval(()=>{const k=dKey(new Date());if(k!==dayNow){dayNow=k;renderDaily();renderLog();renderExec();load();}},60000);
 
 function startKiosk(){
   if(!S.blds.length)return;
   document.body.classList.add('kiosk');$('#btnKiosk').classList.add('on');$('#btnKiosk').innerHTML='<i class="bi bi-stop-circle-fill"></i><span>หยุดนำเสนอ</span>';
   if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
   const list=S.blds;kI=0;
-  const step=()=>{if(kI<list.length)bldPopup(list[kI]);else if(kI===list.length){closeModal();$('#dailySec').scrollIntoView({behavior:'smooth'});}else{closeModal();window.scrollTo({top:0,behavior:'smooth'});}kI=(kI+1)%(list.length+2);kStart=performance.now();};
+  const step=()=>{if(kI<list.length)bldPopup(list[kI]);else if(kI===list.length){closeModal();$('#dailySec').scrollIntoView({behavior:'smooth'});}else if(kI===list.length+1){$('#logSec').scrollIntoView({behavior:'smooth'});}else{closeModal();window.scrollTo({top:0,behavior:'smooth'});}kI=(kI+1)%(list.length+3);kStart=performance.now();};
   step();kT=setInterval(step,CONFIG.KIOSK_SEC*1000);
   (function bar(){if(!kT)return;$('#kbar').style.width=Math.min(100,(performance.now()-kStart)/(CONFIG.KIOSK_SEC*10))+'%';requestAnimationFrame(bar);})();
 }
